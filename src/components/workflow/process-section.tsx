@@ -1,17 +1,9 @@
-"use client";
-
-import { useState } from "react";
 import {
   Youtube,
-  Instagram,
   Compass,
   Video,
   Film,
   TrendingUp,
-  Sparkles,
-  Mic,
-  Zap,
-  MessageSquare,
 } from "lucide-react";
 
 interface ProcessStep {
@@ -58,97 +50,26 @@ const youtubeProcessSteps: ProcessStep[] = [
   },
 ];
 
-const instagramProcessSteps: ProcessStep[] = [
-  {
-    step: "01",
-    stageBadge: "Stage 01",
-    icon: Sparkles,
-    title: "Audio & Viral Trend Discovery",
-    description: "We identify rising viral audio patterns, visual formats, and high-converting competitor hooks before market saturation.",
-    deliverable: "Weekly Viral Trend Matrix",
-  },
-  {
-    step: "02",
-    stageBadge: "Stage 02",
-    icon: Mic,
-    title: "Batch Script Frameworks",
-    description: "We script 30-day Reel calendars with 3-second visual hooks structured for rapid, high-yield batch recording sessions.",
-    deliverable: "30-Day Batch Script Deck",
-  },
-  {
-    step: "03",
-    stageBadge: "Stage 03",
-    icon: Zap,
-    title: "Kinetic Editing & Motion",
-    description: "We edit fast-paced Reels featuring kinetic typography, custom sound design, visual B-roll, and retention pattern interrupts.",
-    deliverable: "Exported High-Retention 9:16 Reels",
-  },
-  {
-    step: "04",
-    stageBadge: "Stage 04",
-    icon: MessageSquare,
-    title: "Peak Distribution & Funnels",
-    description: "We schedule peak-hour distribution, optimize hashtag indexing, and engineer automated ManyChat DM lead funnels.",
-    deliverable: "Automated DM Lead Funnel Integration",
-  },
-];
-
 export function ProcessSection() {
-  const [activeTab, setActiveTab] = useState<"youtube" | "instagram">("youtube");
-  const steps = activeTab === "youtube" ? youtubeProcessSteps : instagramProcessSteps;
-
   return (
     <section className="pt-6 pb-8 sm:pt-8 sm:pb-10 md:pt-10 md:pb-10 relative bg-[#080808]" id="services">
       <div id="workflow" className="sr-only" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#ff2626] block mb-2">
             The Process
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#f7f4ef] tracking-tight leading-tight">
             You record. <span className="font-serif italic font-normal text-[#ff2626]">We handle everything else.</span>
           </h2>
-        </div>
-
-        {/* Stable Non-Shifting Platform Switcher with Smooth Slider Indicator */}
-        <div className="flex items-center justify-center mb-8 sm:mb-10 px-4">
-          <div className="relative inline-flex p-1 rounded-full border border-white/[0.08] bg-[#101010] shadow-inner select-none max-w-full">
-            {/* Sliding Red Active Background Pill */}
-            <div
-              className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-[#ff2626] shadow-[0_0_25px_rgba(255,38,38,0.45)] transition-all duration-300 ease-out ${
-                activeTab === "youtube" ? "left-1" : "left-[calc(50%+2px)]"
-              }`}
-              aria-hidden="true"
-            />
-
-            <button
-              type="button"
-              onClick={() => setActiveTab("youtube")}
-              className={`relative z-10 flex items-center justify-center gap-1.5 sm:gap-2 w-[140px] min-[390px]:w-[155px] sm:w-48 py-2 sm:py-2.5 rounded-full text-[10px] min-[390px]:text-[11px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wider whitespace-nowrap transition-colors duration-200 ${
-                activeTab === "youtube" ? "text-white" : "text-[#aaa6a0] hover:text-white"
-              }`}
-              aria-pressed={activeTab === "youtube"}
-            >
-              <Youtube className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span>YouTube Process</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab("instagram")}
-              className={`relative z-10 flex items-center justify-center gap-1.5 sm:gap-2 w-[140px] min-[390px]:w-[155px] sm:w-48 py-2 sm:py-2.5 rounded-full text-[10px] min-[390px]:text-[11px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wider whitespace-nowrap transition-colors duration-200 ${
-                activeTab === "instagram" ? "text-white" : "text-[#aaa6a0] hover:text-white"
-              }`}
-              aria-pressed={activeTab === "instagram"}
-            >
-              <Instagram className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              <span>Instagram Process</span>
-            </button>
+          <div className="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#ff2626]/30 bg-[#ff2626]/10 text-[#f7f4ef] text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-[0_0_20px_rgba(255,38,38,0.18)]">
+            <Youtube className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#ff2626] shrink-0" />
+            <span>YouTube Growth Process</span>
           </div>
         </div>
 
-        {/* 4 Identical-Size Cards with Smooth Fade-and-Slide Tab Transition */}
+        {/* 4 Identical-Size Cards */}
         <div className="relative">
           {/* Subtle Horizontal Pipeline Connector Line on Desktop */}
           <div
@@ -157,10 +78,9 @@ export function ProcessSection() {
           />
 
           <div
-            key={activeTab}
-            className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 transition-all duration-500 ease-out animate-in fade-in-0 slide-in-from-bottom-3"
+            className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 transition-all duration-500 ease-out"
           >
-            {steps.map((item) => {
+            {youtubeProcessSteps.map((item) => {
               const Icon = item.icon;
               return (
                 <div

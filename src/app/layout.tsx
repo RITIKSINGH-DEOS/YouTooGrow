@@ -36,12 +36,12 @@ const syne = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "YouTooGrow | Premium YouTube & Instagram Growth Agency",
+  title: "YouTooGrow | Premium YouTube Growth Agency",
   description:
-    "We help creators, personal brands, and businesses grow their digital presence through research-driven content strategy, cinematic editing, and end-to-end channel management.",
+    "We help creators, personal brands, and businesses scale their YouTube channels through research-driven content strategy, cinematic editing, and end-to-end channel management.",
   keywords: [
     "YouTube Growth Agency",
-    "Instagram Growth Agency",
+    "YouTube Shorts",
     "Content Strategy",
     "Video Editing",
     "Channel Management",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "YouTooGrow — We Turn Content Into Growth",
     description:
-      "Strategic content research, creative execution, and complete YouTube & Instagram channel management.",
+      "Strategic content research, creative execution, and complete YouTube channel management.",
     type: "website",
   },
 };

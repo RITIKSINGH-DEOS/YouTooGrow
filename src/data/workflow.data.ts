@@ -12,7 +12,7 @@ export const workflowSteps: WorkflowStep[] = [
     stepNumber: "02",
     phase: "Strategy",
     headline: "Formulating the Growth Blueprint",
-    description: "We map out high-CTR video concepts, channel positioning, and distribution mechanics tailored to turn algorithmic impressions into committed followers.",
+    description: "We map out high-CTR video concepts, channel positioning, and distribution mechanics tailored to turn algorithmic impressions into committed subscribers.",
     keyOutputs: ["Content pillars & ratios", "Channel aesthetic guidelines", "Conversion & monetization funnel"],
   },
   {
@@ -27,7 +27,7 @@ export const workflowSteps: WorkflowStep[] = [
     phase: "Production",
     headline: "High-Retention Visual & Audio Engineering",
     description: "Our editors assemble pacing-optimized timelines with custom sound design, motion graphics, color grading, and A/B thumbnail variations.",
-    keyOutputs: ["Polished long-form cut & vertical reels", "Custom motion overlays & SFX", "High-contrast thumbnail pairs"],
+    keyOutputs: ["Polished long-form cut & YouTube Shorts", "Custom motion overlays & SFX", "High-contrast thumbnail pairs"],
   },
   {
     stepNumber: "05",

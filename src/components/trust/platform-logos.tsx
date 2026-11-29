@@ -19,17 +19,6 @@ const businessLogos: LogoItem[] = [
     ),
   },
   {
-    id: "instagram",
-    name: "Instagram",
-    renderIcon: () => (
-      <svg className="w-5 h-5 sm:w-6 sm:h-6 fill-none stroke-current stroke-2 text-white/90 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-      </svg>
-    ),
-  },
-  {
     id: "premiere",
     name: "Premiere Pro",
     renderIcon: () => (
@@ -112,7 +101,7 @@ export function PlatformLogos() {
 
   return (
     <section
-      aria-label="Platforms and Creative Ecosystem Stack"
+      aria-label="YouTube Growth and Creative Ecosystem Stack"
       className="relative py-5 sm:py-6 bg-[#0a0a0a] overflow-hidden"
     >
       {/* Hairline Top & Bottom Gradient Dividers */}
@@ -137,7 +126,7 @@ export function PlatformLogos() {
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-4 text-center">
         <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78746e]">
-          Platforms &amp; Production Stack We Scale
+          YouTube &amp; Production Stack We Scale
         </span>
       </div>
 

@@ -25,7 +25,7 @@ export default function HomePage() {
         {/* 1. Hero Section with Integrated Video Framework Card */}
         <HeroSection />
 
-        {/* 2. Platforms & Production Ecosystem Logos Ticker */}
+        {/* 2. YouTube & Production Ecosystem Logos Ticker */}
         <PlatformLogos />
 
         {/* 3. Interactive Priority Qualification Quiz */}
@@ -33,7 +33,7 @@ export default function HomePage() {
           <QualificationQuiz />
         </RevealOnScroll>
 
-        {/* 4. The Process: You Record. We Handle Everything Else. (YouTube & Instagram) */}
+        {/* 4. The Process: You Record. We Handle Everything Else. (YouTube Long-Form & Shorts) */}
         <RevealOnScroll>
           <ProcessSection />
         </RevealOnScroll>

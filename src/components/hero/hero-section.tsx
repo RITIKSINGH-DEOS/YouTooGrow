@@ -33,7 +33,7 @@ export function HeroSection() {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff2626] shadow-[0_0_6px_#ff2626]" />
           </span>
           <span className="text-[8.5px] sm:text-[10.5px] font-semibold uppercase tracking-tight sm:tracking-wider text-[#b8b4ad] whitespace-nowrap">
-            Research-Driven Content Strategy &bull; YouTube &amp; Instagram
+            Research-Driven Content Strategy &bull; YouTube Growth
           </span>
         </div>
 

@@ -1,29 +1,20 @@
 import { ProofItem } from "@/types/agency.types";
-import { Youtube, Instagram, TrendingUp, BarChart3 } from "lucide-react";
+import { Youtube, TrendingUp, BarChart3 } from "lucide-react";
 
 interface ProofCardProps {
   item: ProofItem;
 }
 
 export function ProofCard({ item }: ProofCardProps) {
-  const isYoutube = item.platform === "youtube";
-
   return (
     <div className="w-[320px] sm:w-[380px] shrink-0 rounded-2xl border border-white/[0.08] bg-[#101010]/95 p-5 shadow-2xl hover:border-white/25 transition-all duration-300 group flex flex-col justify-between">
       {/* Top Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          {isYoutube ? (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ff2626]/10 border border-[#ff2626]/20 text-[#ff2626] text-xs font-semibold">
-              <Youtube className="w-3.5 h-3.5" />
-              <span>YouTube Studio</span>
-            </div>
-          ) : (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 text-xs font-semibold">
-              <Instagram className="w-3.5 h-3.5" />
-              <span>Instagram Insights</span>
-            </div>
-          )}
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ff2626]/10 border border-[#ff2626]/20 text-[#ff2626] text-xs font-semibold">
+            <Youtube className="w-3.5 h-3.5" />
+            <span>YouTube Studio</span>
+          </div>
         </div>
         <div className="flex items-center gap-1 text-[11px] text-[#00b67a] font-semibold bg-[#00b67a]/10 px-2 py-0.5 rounded-full">
           <TrendingUp className="w-3 h-3" />
