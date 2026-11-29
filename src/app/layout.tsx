@@ -1,25 +1,37 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Serif_Display, Syne } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin.woff2",
   variable: "--font-dm-sans",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: "300 800",
+  style: "normal",
   display: "swap",
 });
 
-const dmSerif = DM_Serif_Display({
-  subsets: ["latin"],
+const dmSerif = localFont({
+  src: [
+    {
+      path: "./fonts/dm-serif-regular-latin.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/dm-serif-italic-latin.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
   variable: "--font-dm-serif",
-  weight: ["400"],
   display: "swap",
 });
 
-const syne = Syne({
-  subsets: ["latin"],
+const syne = localFont({
+  src: "./fonts/syne-latin.woff2",
   variable: "--font-syne",
-  weight: ["700", "800"],
+  weight: "700 800",
+  style: "normal",
   display: "swap",
 });
 
