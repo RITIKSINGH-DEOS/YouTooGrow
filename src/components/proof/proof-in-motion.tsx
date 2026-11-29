@@ -16,9 +16,7 @@ const allProofImages: ProofImage[] = [
   { id: "proof-3", src: "/images/proof/analytics-3.png", alt: "YouTube Studio 89K Views Outlier Telemetry" },
   { id: "proof-4", src: "/images/proof/analytics-4.png", alt: "YouTube Studio 412K Views Compounding Growth" },
   { id: "proof-5", src: "/images/proof/analytics-5.png", alt: "YouTube Studio 64K Views Narrative Pacing" },
-  { id: "proof-6", src: "/images/proof/analytics-6.png", alt: "Instagram Professional Dashboard 1.24M Reach" },
   { id: "proof-7", src: "/images/proof/analytics-7.png", alt: "YouTube Studio 138K Views Referral Flywheel" },
-  { id: "proof-8", src: "/images/proof/analytics-8.png", alt: "Instagram Professional Dashboard 892K Reach" },
   { id: "proof-9", src: "/images/proof/analytics-9.png", alt: "YouTube Studio 521K Views Channel Scale" },
   { id: "proof-10", src: "/images/proof/analytics-10.png", alt: "YouTube Studio 73K Views Founder Audit" },
 ];
@@ -76,10 +74,10 @@ export function ProofInMotion() {
     ...allProofImages.slice(0, 3),
   ];
   const row3 = [
-    ...allProofImages.slice(6),
-    ...allProofImages.slice(0, 6),
-    ...allProofImages.slice(6),
-    ...allProofImages.slice(0, 6),
+    ...allProofImages.slice(5),
+    ...allProofImages.slice(0, 5),
+    ...allProofImages.slice(5),
+    ...allProofImages.slice(0, 5),
   ];
 
   return (

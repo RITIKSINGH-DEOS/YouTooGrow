@@ -29,12 +29,12 @@ const templateQuestions: QuizQuestion[] = [
   },
   {
     id: 2,
-    question: "Which platform do you want to dominate first?",
-    hint: "Choose where you want us to deploy our retention & growth systems.",
+    question: "What is your primary YouTube growth focus?",
+    hint: "Choose how you want us to scale your YouTube presence.",
     options: [
-      { id: "A", label: "Both YouTube & Instagram", sublabel: "Complete multi-channel audience & pipeline engine" },
-      { id: "B", label: "YouTube Only", sublabel: "Long-form authority, high search intent & retention" },
-      { id: "C", label: "Instagram Only", sublabel: "High-velocity Reels, engagement & direct DM funnels" },
+      { id: "A", label: "Both Long-Form & YouTube Shorts", sublabel: "Complete YouTube authority, search intent & viral reach engine" },
+      { id: "B", label: "Long-Form YouTube Only", sublabel: "Deep-dive authority videos, high watch time & buyer trust" },
+      { id: "C", label: "YouTube Shorts Only", sublabel: "High-velocity vertical discovery & rapid subscriber growth" },
     ],
   },
   {
@@ -341,13 +341,13 @@ export function QualificationQuiz() {
 
                   <div>
                     <label htmlFor="quiz-channel" className="block text-xs font-medium text-[#aaa6a0] mb-1">
-                      YouTube Channel / Instagram Handle URL
+                      YouTube Channel URL
                     </label>
                     <input
                       id="quiz-channel"
                       required
                       type="text"
-                      placeholder="youtube.com/@channel or @handle"
+                      placeholder="https://youtube.com/@yourchannel"
                       value={contactInfo.channelUrl}
                       onChange={(e) => setContactInfo({ ...contactInfo, channelUrl: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#141416] border border-white/[0.1] text-[#f7f4ef] placeholder-[#55524e] text-xs sm:text-sm focus:outline-none focus:border-[#ff2626] focus:ring-2 focus:ring-[#ff2626]/20 transition-all"

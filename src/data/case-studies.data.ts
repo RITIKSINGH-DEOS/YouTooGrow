@@ -14,18 +14,6 @@ export const caseStudies: CaseStudy[] = [
     scopeOfWork: ["Audience Intent Mapping", "High-CTR Scriptwriting", "Cinematic B-Roll Editing", "A/B Packaging"],
   },
   {
-    id: "case-growth-lab-shorts",
-    title: "YouTooGrow Lab: Vertical Retention Experiment",
-    platform: "Instagram",
-    projectType: "Internal Growth Lab",
-    startingMetric: "Fresh Account (0 Followers)",
-    resultMetric: "2.1M Cumulative Reach in 45 Days",
-    timeframe: "45 Days",
-    strategySummary:
-      "A controlled internal experiment testing 3 distinct dynamic subtitle timings and visual pattern interrupts to stress-test Instagram's algorithmic distribution.",
-    scopeOfWork: ["Daily Hook Testing", "Kinetic Subtitle Design", "Audio Trend Curation", "Retention Curve Audits"],
-  },
-  {
     id: "case-creator-relaunch",
     title: "Revitalizing a Stagnant Creator Channel",
     platform: "YouTube",

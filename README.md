@@ -1,6 +1,6 @@
 # YouTooGrow
 
-**Done-for-You YouTube & Instagram Growth Agency** — turning content into consistent views, inbound leads, and revenue (**15M+ views generated across channels**).
+**Done-for-You YouTube Growth Agency** — turning YouTube content into consistent views, inbound leads, and revenue (**15M+ views generated across channels**).
 
 Live Site: [you-too-grow.vercel.app](https://you-too-grow.vercel.app)
 
@@ -8,23 +8,16 @@ Live Site: [you-too-grow.vercel.app](https://you-too-grow.vercel.app)
 
 ## What YouTooGrow Does
 
-Most founders, creators, and businesses know video grows their brand, but lose momentum trying to research topics, write hooks, edit videos, design thumbnails, and manage uploads every week.
+Most founders, creators, and businesses know YouTube builds long-term authority and inbound leads, but lose momentum trying to research topics, write hooks, edit videos, design thumbnails, and manage uploads every week.
 
 **YouTooGrow's model is simple: You record. We handle everything else.**
 
-We manage the complete content-to-leads pipeline across **YouTube** and **Instagram**:
+We manage the complete YouTube growth pipeline end-to-end across **Long-Form Videos** and **YouTube Shorts**:
 
-### 1. YouTube Growth (Long-Form & Shorts)
 - **Market & Outlier Research:** Finding high-demand topics, studying competitor gaps, and building a 90-day content roadmap.
 - **Scripting & Directed Recording:** Writing retention-focused scripts with strong 5-second hooks so recording stays fast and structured.
-- **Pacing, Editing & Packaging:** Editing narrative-driven videos alongside click-tested thumbnails (3+ thumbnail variations per video).
+- **Pacing, Editing & Packaging:** Editing narrative-driven long-form cuts and high-retention Shorts alongside click-tested thumbnails (3+ thumbnail variations per release).
 - **Distribution & Iteration:** SEO-indexed publishing, retention-curve analysis, and weekly performance tracking.
-
-### 2. Instagram Growth (Reels & DM Funnels)
-- **Audio & Trend Discovery:** Spotting rising audio formats and high-performing hooks early.
-- **Batch Scripting:** Building 30-day Reel script calendars tailored for quick batch recording sessions.
-- **Kinetic Editing:** Fast-paced 9:16 Reels with kinetic typography, sound design, B-roll, and pattern interrupts.
-- **Distribution & Lead Funnels:** Peak-hour posting, hashtag indexing, and automated DM lead funnels (ManyChat).
 
 ---
 
@@ -37,7 +30,7 @@ We manage the complete content-to-leads pipeline across **YouTube** and **Instag
 
 ## About This Repository
 
-This repository hosts the official **YouTooGrow** web application built with **Next.js 14**, **React 18**, **TypeScript**, and **Tailwind CSS**, featuring the agency overview, interactive qualification quiz, 4-stage workflow breakdown, analytics showcase, and short-form case studies.
+This repository hosts the official **YouTooGrow** web application built with **Next.js 14**, **React 18**, **TypeScript**, and **Tailwind CSS**, featuring the agency overview, interactive qualification quiz, 4-stage YouTube workflow breakdown, Studio analytics showcase, and YouTube Shorts case studies.
 
 ### Run Locally
 

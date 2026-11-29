@@ -1,4 +1,4 @@
-export type ServiceCategory = "youtube" | "instagram";
+export type ServiceCategory = "youtube";
 
 export interface ServiceItem {
   id: string;
@@ -19,7 +19,7 @@ export interface WorkflowStep {
 
 export interface ProofItem {
   id: string;
-  platform: "youtube" | "instagram";
+  platform: "youtube";
   metricLabel: string;
   metricValue: string;
   context: string;
@@ -31,7 +31,7 @@ export interface ProofItem {
 export interface CaseStudy {
   id: string;
   title: string;
-  platform: "YouTube" | "Instagram";
+  platform: "YouTube";
   projectType: "Client Channel" | "Internal Growth Lab";
   startingMetric: string;
   resultMetric: string;

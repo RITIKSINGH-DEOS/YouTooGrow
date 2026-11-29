@@ -599,7 +599,7 @@ export function GrowthConvergence() {
               </div>
 
               <p className="text-[13px] text-[#aaa6a0] leading-relaxed">
-                High-quality video editing, thumbnails, reels and creative designs that turn attention into engagement.
+                High-quality video editing, thumbnails, Shorts and creative designs that turn attention into engagement.
               </p>
             </div>
           </div>
@@ -837,7 +837,7 @@ export function GrowthConvergence() {
                 </div>
               </div>
               <p className="text-xs text-[#aaa6a0] leading-relaxed">
-                High-quality video editing, thumbnails, reels and creative designs that turn attention into engagement.
+                High-quality video editing, thumbnails, Shorts and creative designs that turn attention into engagement.
               </p>
             </div>
           </div>
