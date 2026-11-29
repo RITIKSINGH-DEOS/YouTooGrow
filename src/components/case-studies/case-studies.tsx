@@ -75,11 +75,11 @@ export function CaseStudiesSection() {
           </h2>
         </div>
 
-        {/* Video Cards Showcase: Mobile Horizontal Carousel / Desktop Centered 2-Column Grid */}
+        {/* Video Cards Showcase: Horizontal Scroll Carousel (< xl) / 5-Column Desktop Grid (xl+) */}
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex sm:grid sm:grid-cols-2 sm:max-w-[590px] sm:mx-auto gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory scroll-smooth pb-4 pt-1 px-6 -mx-6 sm:px-0 transition-all duration-400 ease-out animate-in fade-in-0 slide-in-from-bottom-2"
+          className="flex xl:grid xl:grid-cols-5 gap-4 sm:gap-5 overflow-x-auto xl:overflow-visible no-scrollbar snap-x snap-mandatory scroll-smooth pb-4 pt-1 px-6 -mx-6 sm:px-8 sm:-mx-8 xl:px-0 xl:mx-0 transition-all duration-400 ease-out animate-in fade-in-0 slide-in-from-bottom-2"
         >
           {featuredShorts.map((item, idx) => {
             const isCenter = idx === activeIndex;
@@ -89,7 +89,7 @@ export function CaseStudiesSection() {
                 key={item.id}
                 data-short-card
                 onClick={() => setSelectedShort(item)}
-                className={`relative rounded-2xl border border-white/[0.08] hover:border-[#ff2626]/60 bg-gradient-to-b from-[#131313] via-[#0d0d0d] to-[#070707] shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_-10px_rgba(255,38,38,0.25)] hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden flex flex-col justify-between aspect-[9/16] w-[260px] min-[390px]:w-[280px] sm:w-full shrink-0 sm:shrink snap-center sm:snap-align-none cursor-pointer ${
+                className={`relative rounded-2xl border border-white/[0.08] hover:border-[#ff2626]/60 bg-gradient-to-b from-[#131313] via-[#0d0d0d] to-[#070707] shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_-10px_rgba(255,38,38,0.25)] hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden flex flex-col justify-between aspect-[9/16] w-[260px] min-[390px]:w-[280px] xl:w-full shrink-0 xl:shrink snap-center xl:snap-align-none cursor-pointer ${
                   isCenter
                     ? "blur-none opacity-100"
                     : "blur-[2px] opacity-75 sm:blur-none sm:opacity-100"
@@ -128,13 +128,13 @@ export function CaseStudiesSection() {
                 </div>
 
                 {/* Top Overlay Badges */}
-                <div className="relative z-10 p-4 flex items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10.5px] font-semibold text-white">
-                    <Youtube className="w-3.5 h-3.5 text-[#ff2626]" />
+                <div className="relative z-10 p-3.5 flex items-center justify-between gap-1.5">
+                  <div className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-semibold text-white shrink-0">
+                    <Youtube className="w-3 h-3 text-[#ff2626]" />
                     <span>{item.platform}</span>
                   </div>
 
-                  <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10.5px] font-bold text-[#f7f4ef]">
+                  <div className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-bold text-[#f7f4ef] shrink-0">
                     <Flame className="w-3 h-3 text-[#ff2626]" />
                     <span>{item.views}</span>
                   </div>
