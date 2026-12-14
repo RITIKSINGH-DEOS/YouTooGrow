@@ -30,7 +30,7 @@ We manage the complete YouTube growth pipeline end-to-end across **Long-Form Vid
 
 ## About This Repository
 
-This repository hosts the official **YouTooGrow** web application built with **Next.js 14**, **React 18**, **TypeScript**, and **Tailwind CSS**, featuring the agency overview, interactive qualification quiz, 4-stage YouTube workflow breakdown, Studio analytics showcase, and YouTube Shorts case studies.
+This repository hosts the official **YouTooGrow** web application built with **Next.js 14**, **React 18**, **TypeScript**, and **Tailwind CSS**, featuring the agency overview, interactive qualification quiz, 4-stage YouTube workflow breakdown, Studio analytics showcase (Long-Form & Short-Form), and in-house track record with viewer reactions.
 
 ### Run Locally
 

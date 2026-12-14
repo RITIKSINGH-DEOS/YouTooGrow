@@ -4,14 +4,14 @@ export const navigationLinks: NavLink[] = [
   { label: "Services", href: "#services" },
   { label: "How We Work", href: "#workflow" },
   { label: "Proof in Motion", href: "#proof" },
-  { label: "Case Studies", href: "#case-studies" },
+  { label: "Track Record", href: "#track-record" },
   { label: "Why YouTooGrow", href: "#why-us" },
 ];
 
 export const footerNavigation = {
   services: [
     { label: "YouTube Growth", href: "#services" },
-    { label: "YouTube Shorts", href: "#case-studies" },
+    { label: "YouTube Shorts", href: "#proof" },
     { label: "Content Strategy & Research", href: "#services" },
     { label: "High-Retention Video Editing", href: "#services" },
     { label: "Channel Management", href: "#services" },
@@ -19,7 +19,7 @@ export const footerNavigation = {
   company: [
     { label: "How We Work", href: "#workflow" },
     { label: "Proof in Motion", href: "#proof" },
-    { label: "Case Studies", href: "#case-studies" },
+    { label: "Track Record", href: "#track-record" },
     { label: "Why YouTooGrow", href: "#why-us" },
   ],
   socials: [

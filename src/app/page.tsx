@@ -3,7 +3,7 @@ import { PlatformLogos } from "@/components/trust/platform-logos";
 import { QualificationQuiz } from "@/components/qualification/qualification-quiz";
 import { ProcessSection } from "@/components/workflow/process-section";
 import { ProofInMotion } from "@/components/proof/proof-in-motion";
-import { CaseStudiesSection } from "@/components/case-studies/case-studies";
+import { OperatorProofSection } from "@/components/operator-proof/operator-proof-section";
 import { GrowthConvergence } from "@/components/growth-convergence/growth-convergence";
 import { Footer } from "@/components/navigation/footer";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
@@ -43,9 +43,9 @@ export default function HomePage() {
           <ProofInMotion />
         </RevealOnScroll>
 
-        {/* 6. Case Studies Section */}
+        {/* 6. In-House Track Record & Real Viewer Reactions */}
         <RevealOnScroll>
-          <CaseStudiesSection />
+          <OperatorProofSection />
         </RevealOnScroll>
 
         {/* 7. Animated Growth Convergence Engine */}
