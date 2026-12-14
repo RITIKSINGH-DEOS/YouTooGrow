@@ -101,7 +101,7 @@ export function GrowthConvergence() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#070709] pt-16 pb-8 md:pt-24 md:pb-10 overflow-hidden border-t border-white/[0.06] select-none"
+      className="relative bg-[#070709] pt-12 pb-8 md:pt-16 md:pb-10 overflow-hidden border-t border-white/[0.06] select-none"
       id="contact"
       aria-label="YouTooGrow Content Growth Engine"
     >
@@ -125,6 +125,29 @@ export function GrowthConvergence() {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* ============================================================== */}
+        {/* CONVERGENCE SECTION HEADER (ABOVE BOOK A CALL ORB PEAK)        */}
+        {/* ============================================================== */}
+        <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10 relative z-20">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] mb-3.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ff2626] shadow-[0_0_6px_#ff2626]" />
+            <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#cfcac0]">
+              Two Pillars. One Peak.
+            </span>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1] text-[#f7f4ef] mb-3.5 sm:mb-4">
+            Strategy + Creation =
+            <span className="block font-serif italic font-normal pr-1 bg-gradient-to-b from-[#ff5c5c] via-[#ff2626] to-[#d90808] bg-clip-text text-transparent mt-0.5">
+              Maximum Growth
+            </span>
+          </h2>
+
+          <p className="text-xs sm:text-sm md:text-[15px] text-[#aaa6a0] leading-relaxed max-w-xl mx-auto">
+            Content strategy sets the direction from one side. Creative execution fuels every upload from the other. See what happens when both converge in one system.
+          </p>
+        </div>
+
         {/* ============================================================== */}
         {/* DESKTOP & TABLET VIEWPORT (>= 768px)                          */}
         {/* Convergence of lines directly into BOOK A CALL button          */}
