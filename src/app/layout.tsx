@@ -36,7 +36,7 @@ const syne = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "YouTooGrow | Premium YouTube Growth Agency",
+  title: "YouTooGrow | YT Growth Agency",
   description:
     "We help creators, personal brands, and businesses scale their YouTube channels through research-driven content strategy, cinematic editing, and end-to-end channel management.",
   keywords: [
