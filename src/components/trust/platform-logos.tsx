@@ -101,7 +101,7 @@ export function PlatformLogos() {
 
   return (
     <section
-      aria-label="YouTube Growth and Creative Ecosystem Stack"
+      aria-label="AI Tools and Production Stack"
       className="relative py-5 sm:py-6 bg-[#0a0a0a] overflow-hidden"
     >
       {/* Hairline Top & Bottom Gradient Dividers */}
@@ -126,7 +126,7 @@ export function PlatformLogos() {
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-4 text-center">
         <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78746e]">
-          YouTube &amp; Production Stack We Scale
+          AI Tools &amp; Production Stack
         </span>
       </div>
 
