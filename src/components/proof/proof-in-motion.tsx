@@ -124,7 +124,7 @@ export function ProofInMotion() {
         aria-hidden="true"
       />
 
-      {/* Master Section Header - 15M+ Views Focal Centerpiece */}
+      {/* Master Section Header - Millions of Views Focal Centerpiece */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-6 sm:mb-8 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] mb-2.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#ff2626] shadow-[0_0_6px_#ff2626]" />
@@ -134,14 +134,11 @@ export function ProofInMotion() {
         </div>
 
         <h2 className="tracking-tight">
-          <span className="block leading-[1.02]">
-            <span className="font-display font-extrabold text-4xl sm:text-5xl md:text-[56px] tracking-[-0.03em] bg-gradient-to-b from-[#ff5c5c] via-[#ff2626] to-[#c90808] bg-clip-text text-transparent drop-shadow-[0_0_26px_rgba(255,38,38,0.35)]">
-              15M
-            </span>
-            <span className="font-display font-bold text-2xl sm:text-3xl md:text-[38px] text-[#ff4040] align-top ml-0.5 drop-shadow-[0_0_18px_rgba(255,38,38,0.35)]">
-              +
+          <span className="block leading-[1.08] font-display font-extrabold text-[23px] min-[375px]:text-[25px] min-[410px]:text-[28px] sm:text-[42px] md:text-[50px] tracking-[-0.03em]">
+            <span className="mr-1.5 sm:mr-2 bg-gradient-to-b from-[#ff5c5c] via-[#ff2626] to-[#c90808] bg-clip-text text-transparent drop-shadow-[0_0_26px_rgba(255,38,38,0.35)]">
+              Millions of
             </span>{" "}
-            <span className="font-sans font-semibold text-3xl sm:text-4xl md:text-[46px] tracking-tight bg-gradient-to-b from-[#ffffff] via-[#f7f4ef] to-[#cbc5ba] bg-clip-text text-transparent ml-1">
+            <span className="bg-gradient-to-b from-[#ffffff] via-[#f7f4ef] to-[#cbc5ba] bg-clip-text text-transparent">
               Views
             </span>
           </span>
