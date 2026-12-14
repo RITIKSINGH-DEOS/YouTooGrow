@@ -134,11 +134,11 @@ export function ProofInMotion() {
         </div>
 
         <h2 className="tracking-tight">
-          <span className="block leading-[1.08] font-display font-extrabold text-[23px] min-[375px]:text-[25px] min-[410px]:text-[28px] sm:text-[42px] md:text-[50px] tracking-[-0.03em]">
-            <span className="mr-1.5 sm:mr-2 bg-gradient-to-b from-[#ff5c5c] via-[#ff2626] to-[#c90808] bg-clip-text text-transparent drop-shadow-[0_0_26px_rgba(255,38,38,0.35)]">
+          <span className="block leading-[1.08] text-3xl sm:text-4xl md:text-5xl font-extrabold">
+            <span className="bg-gradient-to-b from-[#ff5c5c] via-[#ff2626] to-[#c90808] bg-clip-text text-transparent drop-shadow-[0_0_26px_rgba(255,38,38,0.35)]">
               Millions of
             </span>{" "}
-            <span className="bg-gradient-to-b from-[#ffffff] via-[#f7f4ef] to-[#cbc5ba] bg-clip-text text-transparent">
+            <span className="font-serif italic font-normal pr-1 bg-gradient-to-b from-[#ffffff] via-[#f7f4ef] to-[#cbc5ba] bg-clip-text text-transparent">
               Views
             </span>
           </span>
