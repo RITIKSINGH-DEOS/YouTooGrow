@@ -1,8 +1,8 @@
 import {
   Youtube,
   Compass,
+  MousePointerClick,
   Video,
-  Film,
   TrendingUp,
 } from "lucide-react";
 
@@ -21,32 +21,36 @@ const youtubeProcessSteps: ProcessStep[] = [
     stageBadge: "Stage 01",
     icon: Compass,
     title: "Market & Outlier Research",
-    description: "We uncover high-demand topic opportunities, dissect competitor gaps, and engineer your 90-day long-form roadmap.",
+    description:
+      "We uncover high-demand topic opportunities, dissect competitor gaps, and engineer your 90-day long-form roadmap.",
     deliverable: "90-Day Content Roadmap",
   },
   {
     step: "02",
     stageBadge: "Stage 02",
-    icon: Video,
-    title: "Scripting & Directed Recording",
-    description: "We craft retention-engineered scripts with 5-second hook formulas and direct you through confident, high-yield recording.",
-    deliverable: "Word-for-Word Retention Scripts",
+    icon: MousePointerClick,
+    title: "Title & Thumbnail Packaging",
+    description:
+      "Before scripting begins, we pair high-curiosity titles with click-tested thumbnail concepts engineered to win the click.",
+    deliverable: "Click-Tested Titles & 3x Thumbnails",
   },
   {
     step: "03",
     stageBadge: "Stage 03",
-    icon: Film,
-    title: "Pacing Editing & Packaging",
-    description: "We cut dynamic, pacing-optimized narrative edits and design 3+ high-contrast, click-tested thumbnails per release.",
-    deliverable: "4K Master Cut + 3x CTR Thumbnails",
+    icon: Video,
+    title: "Scripting & Recording",
+    description:
+      "We adapt custom scripting frameworks to your niche and audience psychology, then direct you through confident recording.",
+    deliverable: "Custom Niche Scripts & Guided Shoot",
   },
   {
     step: "04",
     stageBadge: "Stage 04",
     icon: TrendingUp,
-    title: "Distribution & Iteration",
-    description: "We handle SEO-indexed distribution, analyze minute-by-minute audience retention curves, and compound channel growth.",
-    deliverable: "Weekly Telemetry & Pipeline Report",
+    title: "Publishing & Performance Review",
+    description:
+      "Following pacing-first 4K edits, we manage SEO publishing and review retention curves to sharpen every upcoming upload.",
+    deliverable: "4K Edit, SEO Publish & Review",
   },
 ];
 
