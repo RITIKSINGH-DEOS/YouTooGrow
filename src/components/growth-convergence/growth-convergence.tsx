@@ -8,6 +8,21 @@ import {
   TrendingUp,
 } from "lucide-react";
 
+const convergencePillars = {
+  left: {
+    title: "Content Strategy",
+    subtitle: "Foundational Pillar",
+    description:
+      "Smart research, high-CTR titles & thumbnails, and retention scripting that build a strong foundation before you record.",
+  },
+  right: {
+    title: "Content Creation",
+    subtitle: "Execution Engine",
+    description:
+      "Seamless shoot direction, pacing-first editing, and SEO-ready publishing that turn raw footage into consistent growth.",
+  },
+} as const;
+
 export function GrowthConvergence() {
   const sectionRef = useRef<HTMLElement>(null);
   const [hasStarted, setHasStarted] = useState(false);
@@ -349,9 +364,9 @@ export function GrowthConvergence() {
             {/* ========================================================== */}
             {/* FLOATING PILL LABELS ALONG THE CURVES                      */}
             {/* ========================================================== */}
-            {/* Left 1: STRATEGY (Near left card) */}
+            {/* Left 1: RESEARCH (Bottom -> Top step 1) */}
             <g
-              transform="translate(325, 438)"
+              transform="translate(321, 438)"
               filter="url(#badgeShadow)"
               className={`transition-opacity duration-500 ${
                 step >= 2 ? "opacity-100" : "opacity-0"
@@ -360,7 +375,7 @@ export function GrowthConvergence() {
               <rect
                 x="0"
                 y="0"
-                width="84"
+                width="88"
                 height="22"
                 rx="11"
                 fill="#0b0b10"
@@ -376,13 +391,13 @@ export function GrowthConvergence() {
                 fontWeight="700"
                 letterSpacing="0.08em"
               >
-                STRATEGY
+                RESEARCH
               </text>
             </g>
 
-            {/* Left 2: SEO (Mid ascent) */}
+            {/* Left 2: TITLE & THUMBNAILS (Bottom -> Top step 2) */}
             <g
-              transform="translate(405, 328)"
+              transform="translate(305, 328)"
               filter="url(#badgeShadow)"
               className={`transition-opacity duration-500 delay-300 ${
                 step >= 2 ? "opacity-100" : "opacity-0"
@@ -391,7 +406,7 @@ export function GrowthConvergence() {
               <rect
                 x="0"
                 y="0"
-                width="56"
+                width="156"
                 height="22"
                 rx="11"
                 fill="#0b0b10"
@@ -405,15 +420,15 @@ export function GrowthConvergence() {
                 fill="#ffffff"
                 fontSize="9"
                 fontWeight="700"
-                letterSpacing="0.08em"
+                letterSpacing="0.07em"
               >
-                SEO
+                TITLE &amp; THUMBNAILS
               </text>
             </g>
 
-            {/* Left 3: BRANDING (Upper curve near button) */}
+            {/* Left 3: SCRIPTING (Bottom -> Top step 3) */}
             <g
-              transform="translate(424, 182)"
+              transform="translate(414, 182)"
               filter="url(#badgeShadow)"
               className={`transition-opacity duration-500 delay-700 ${
                 step >= 2 ? "opacity-100" : "opacity-0"
@@ -422,7 +437,7 @@ export function GrowthConvergence() {
               <rect
                 x="0"
                 y="0"
-                width="84"
+                width="94"
                 height="22"
                 rx="11"
                 fill="#0b0b10"
@@ -438,11 +453,11 @@ export function GrowthConvergence() {
                 fontWeight="700"
                 letterSpacing="0.08em"
               >
-                BRANDING
+                SCRIPTING
               </text>
             </g>
 
-            {/* Right 1: ENGAGEMENT (Near right card) */}
+            {/* Right 1: PUBLISH (Top -> Bottom step 3) */}
             <g
               transform="translate(792, 438)"
               filter="url(#badgeShadow)"
@@ -453,7 +468,7 @@ export function GrowthConvergence() {
               <rect
                 x="0"
                 y="0"
-                width="98"
+                width="78"
                 height="22"
                 rx="11"
                 fill="#0b0b10"
@@ -469,11 +484,11 @@ export function GrowthConvergence() {
                 fontWeight="700"
                 letterSpacing="0.08em"
               >
-                ENGAGEMENT
+                PUBLISH
               </text>
             </g>
 
-            {/* Right 2: DESIGN (Mid ascent) */}
+            {/* Right 2: EDIT (Top -> Bottom step 2) */}
             <g
               transform="translate(739, 328)"
               filter="url(#badgeShadow)"
@@ -484,7 +499,7 @@ export function GrowthConvergence() {
               <rect
                 x="0"
                 y="0"
-                width="68"
+                width="58"
                 height="22"
                 rx="11"
                 fill="#0b0b10"
@@ -500,11 +515,11 @@ export function GrowthConvergence() {
                 fontWeight="700"
                 letterSpacing="0.08em"
               >
-                DESIGN
+                EDIT
               </text>
             </g>
 
-            {/* Right 3: EDITING (Upper curve near button) */}
+            {/* Right 3: SHOOT (Top -> Bottom step 1) */}
             <g
               transform="translate(692, 182)"
               filter="url(#badgeShadow)"
@@ -515,7 +530,7 @@ export function GrowthConvergence() {
               <rect
                 x="0"
                 y="0"
-                width="72"
+                width="66"
                 height="22"
                 rx="11"
                 fill="#0b0b10"
@@ -531,7 +546,7 @@ export function GrowthConvergence() {
                 fontWeight="700"
                 letterSpacing="0.08em"
               >
-                EDITING
+                SHOOT
               </text>
             </g>
           </svg>
@@ -556,16 +571,16 @@ export function GrowthConvergence() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-white tracking-tight leading-snug">
-                    Content Strategy
+                    {convergencePillars.left.title}
                   </h3>
                   <p className="text-[10px] tracking-[0.18em] uppercase font-semibold text-[#ff4d4d] font-mono">
-                    Foundational Pillar
+                    {convergencePillars.left.subtitle}
                   </p>
                 </div>
               </div>
 
               <p className="text-[13px] text-[#aaa6a0] leading-relaxed">
-                Smart research, SEO, content planning and branding strategies that build a strong foundation for sustainable growth.
+                {convergencePillars.left.description}
               </p>
             </div>
           </div>
@@ -590,16 +605,16 @@ export function GrowthConvergence() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-white tracking-tight leading-snug">
-                    Content Creation
+                    {convergencePillars.right.title}
                   </h3>
                   <p className="text-[10px] tracking-[0.18em] uppercase font-semibold text-[#ff667f] font-mono">
-                    Execution Engine
+                    {convergencePillars.right.subtitle}
                   </p>
                 </div>
               </div>
 
               <p className="text-[13px] text-[#aaa6a0] leading-relaxed">
-                High-quality video editing, thumbnails, Shorts and creative designs that turn attention into engagement.
+                {convergencePillars.right.description}
               </p>
             </div>
           </div>
@@ -745,60 +760,60 @@ export function GrowthConvergence() {
                 />
               </g>
 
-              {/* Mobile Badges - Left (Strategy, SEO, Branding) */}
+              {/* Mobile Badges - Left (Bottom -> Top: Research, Title & Thumbnails, Scripting) */}
               <g
-                transform="translate(4, 258)"
+                transform="translate(2, 258)"
                 className={`transition-opacity duration-500 ${step >= 2 ? "opacity-100" : "opacity-0"}`}
               >
-                <rect x="0" y="0" width="66" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,38,38,0.45)" strokeWidth="1" />
+                <rect x="0" y="0" width="68" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,38,38,0.45)" strokeWidth="1" />
                 <circle cx="9" cy="10" r="2.5" fill="#ff2626" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">STRATEGY</text>
+                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">RESEARCH</text>
               </g>
 
               <g
-                transform="translate(49, 200)"
+                transform="translate(2, 200)"
                 className={`transition-opacity duration-500 delay-300 ${step >= 2 ? "opacity-100" : "opacity-0"}`}
               >
-                <rect x="0" y="0" width="46" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,38,38,0.45)" strokeWidth="1" />
-                <circle cx="9" cy="10" r="2.5" fill="#ff2626" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">SEO</text>
+                <rect x="0" y="0" width="110" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,38,38,0.45)" strokeWidth="1" />
+                <circle cx="8" cy="10" r="2.5" fill="#ff2626" />
+                <text x="15" y="13" fill="#ffffff" fontSize="7.4" fontWeight="700">TITLE &amp; THUMBNAILS</text>
               </g>
 
               <g
-                transform="translate(47, 125)"
+                transform="translate(39, 125)"
                 className={`transition-opacity duration-500 delay-700 ${step >= 2 ? "opacity-100" : "opacity-0"}`}
               >
-                <rect x="0" y="0" width="66" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,38,38,0.5)" strokeWidth="1" />
+                <rect x="0" y="0" width="74" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,38,38,0.5)" strokeWidth="1" />
                 <circle cx="9" cy="10" r="2.5" fill="#ff2626" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">BRANDING</text>
+                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">SCRIPTING</text>
               </g>
 
-              {/* Mobile Badges - Right (Engagement, Design, Editing) */}
+              {/* Mobile Badges - Right (Top -> Bottom: Shoot, Edit, Publish) */}
               <g
                 transform="translate(290, 258)"
                 className={`transition-opacity duration-500 ${step >= 2 ? "opacity-100" : "opacity-0"}`}
               >
-                <rect x="0" y="0" width="66" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,51,85,0.45)" strokeWidth="1" />
+                <rect x="0" y="0" width="64" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,51,85,0.45)" strokeWidth="1" />
                 <circle cx="9" cy="10" r="2.5" fill="#ff3355" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">ENGAGE</text>
+                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">PUBLISH</text>
               </g>
 
               <g
                 transform="translate(265, 200)"
                 className={`transition-opacity duration-500 delay-300 ${step >= 2 ? "opacity-100" : "opacity-0"}`}
               >
-                <rect x="0" y="0" width="54" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,51,85,0.45)" strokeWidth="1" />
+                <rect x="0" y="0" width="48" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,51,85,0.45)" strokeWidth="1" />
                 <circle cx="9" cy="10" r="2.5" fill="#ff3355" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">DESIGN</text>
+                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">EDIT</text>
               </g>
 
               <g
                 transform="translate(247, 125)"
                 className={`transition-opacity duration-500 delay-700 ${step >= 2 ? "opacity-100" : "opacity-0"}`}
               >
-                <rect x="0" y="0" width="56" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,51,85,0.5)" strokeWidth="1" />
+                <rect x="0" y="0" width="54" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,51,85,0.5)" strokeWidth="1" />
                 <circle cx="9" cy="10" r="2.5" fill="#ff3355" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">EDITING</text>
+                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">SHOOT</text>
               </g>
             </svg>
           </div>
@@ -812,14 +827,14 @@ export function GrowthConvergence() {
                   <Compass className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">Content Strategy</h3>
+                  <h3 className="text-base font-bold text-white">{convergencePillars.left.title}</h3>
                   <p className="text-[10px] tracking-wider uppercase font-semibold text-[#ff4d4d] font-mono">
-                    Foundational Pillar
+                    {convergencePillars.left.subtitle}
                   </p>
                 </div>
               </div>
               <p className="text-xs text-[#aaa6a0] leading-relaxed">
-                Smart research, SEO, content planning and branding strategies that build a strong foundation for sustainable growth.
+                {convergencePillars.left.description}
               </p>
             </div>
 
@@ -830,14 +845,14 @@ export function GrowthConvergence() {
                   <Video className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">Content Creation</h3>
+                  <h3 className="text-base font-bold text-white">{convergencePillars.right.title}</h3>
                   <p className="text-[10px] tracking-wider uppercase font-semibold text-[#ff667f] font-mono">
-                    Execution Engine
+                    {convergencePillars.right.subtitle}
                   </p>
                 </div>
               </div>
               <p className="text-xs text-[#aaa6a0] leading-relaxed">
-                High-quality video editing, thumbnails, Shorts and creative designs that turn attention into engagement.
+                {convergencePillars.right.description}
               </p>
             </div>
           </div>
