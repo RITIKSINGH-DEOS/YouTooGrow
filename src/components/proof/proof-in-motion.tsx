@@ -3,22 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ShieldCheck, X, ZoomIn } from "lucide-react";
-import { shortsProofItems, ShortFormProofItem } from "@/data/shorts-proof.data";
-import {
-  ShortFormProofCard,
-  ShortFormProofContent,
-  ShortsLogoMark,
-} from "./short-form-proof-card";
+import { shortsProofItems } from "@/data/shorts-proof.data";
+import { ShortFormProofCard, ShortsLogoMark } from "./short-form-proof-card";
 
 interface ProofImage {
   id: string;
   src: string;
   alt: string;
 }
-
-type SelectedProof =
-  | { kind: "long"; item: ProofImage }
-  | { kind: "short"; item: ShortFormProofItem };
 
 const longFormProofImages: ProofImage[] = [
   { id: "proof-1", src: "/images/proof/analytics-1.png", alt: "YouTube Studio 157K Views Analytics" },
@@ -75,18 +67,18 @@ function ProofTile({
 }
 
 export function ProofInMotion() {
-  const [selectedProof, setSelectedProof] = useState<SelectedProof | null>(null);
+  const [selectedImage, setSelectedImage] = useState<ProofImage | null>(null);
   const [activeShortIndex, setActiveShortIndex] = useState(0);
   const shortsScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!selectedProof) return;
+    if (!selectedImage) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedProof(null);
+      if (e.key === "Escape") setSelectedImage(null);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedProof]);
+  }, [selectedImage]);
 
   const handleShortsScroll = () => {
     if (!shortsScrollRef.current) return;
@@ -133,7 +125,7 @@ export function ProofInMotion() {
       />
 
       {/* Master Section Header - 15M+ Views Focal Centerpiece */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-8 sm:mb-10 text-center">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-6 sm:mb-8 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] mb-2.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#ff2626] shadow-[0_0_6px_#ff2626]" />
           <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#cfcac0]">
@@ -141,7 +133,7 @@ export function ProofInMotion() {
           </span>
         </div>
 
-        <h2 className="tracking-tight mb-2.5">
+        <h2 className="tracking-tight">
           <span className="block leading-[1.02]">
             <span className="font-display font-extrabold text-4xl sm:text-5xl md:text-[56px] tracking-[-0.03em] bg-gradient-to-b from-[#ff5c5c] via-[#ff2626] to-[#c90808] bg-clip-text text-transparent drop-shadow-[0_0_26px_rgba(255,38,38,0.35)]">
               15M
@@ -160,22 +152,23 @@ export function ProofInMotion() {
             </span>
           </span>
         </h2>
-
-        <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.06] text-[10px] text-[#8a8680]">
-          <ShieldCheck className="w-3 h-3 text-[#00b67a]" />
-          <span>Hover to pause &bull; Click any dashboard to inspect</span>
-        </div>
       </div>
 
       {/* ================================================================ */}
       {/* PART 1: LONG-FORM PROOF (16:10 Moving Studio Marquee)            */}
       {/* ================================================================ */}
       <div>
-        <div className="flex items-center justify-center gap-2.5 px-4 mb-5 sm:mb-6">
-          <YouTubePlayMark className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-          <h3 className="text-base sm:text-lg md:text-xl font-bold tracking-tight text-[#f7f4ef]">
-            Long-Form Proof
-          </h3>
+        <div className="text-center px-4 mb-5 sm:mb-6">
+          <div className="flex items-center justify-center gap-2.5">
+            <YouTubePlayMark className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+            <h3 className="text-base sm:text-lg md:text-xl font-bold tracking-tight text-[#f7f4ef]">
+              Long-Form Proof
+            </h3>
+          </div>
+          <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.06] text-[10px] text-[#8a8680]">
+            <ShieldCheck className="w-3 h-3 text-[#00b67a]" />
+            <span>Hover to pause &bull; Click any dashboard to inspect</span>
+          </div>
         </div>
 
         {/* Track 1: Moves Left */}
@@ -188,7 +181,7 @@ export function ProofInMotion() {
               <ProofTile
                 key={`r1-${item.id}-${idx}`}
                 item={item}
-                onSelect={(img) => setSelectedProof({ kind: "long", item: img })}
+                onSelect={setSelectedImage}
               />
             ))}
           </div>
@@ -204,7 +197,7 @@ export function ProofInMotion() {
               <ProofTile
                 key={`r2-${item.id}-${idx}`}
                 item={item}
-                onSelect={(img) => setSelectedProof({ kind: "long", item: img })}
+                onSelect={setSelectedImage}
               />
             ))}
           </div>
@@ -220,7 +213,7 @@ export function ProofInMotion() {
               <ProofTile
                 key={`r3-${item.id}-${idx}`}
                 item={item}
-                onSelect={(img) => setSelectedProof({ kind: "long", item: img })}
+                onSelect={setSelectedImage}
               />
             ))}
           </div>
@@ -253,37 +246,34 @@ export function ProofInMotion() {
               key={item.id}
               item={item}
               isFocused={idx === activeShortIndex}
-              onSelect={(shortItem) => setSelectedProof({ kind: "short", item: shortItem })}
             />
           ))}
         </div>
       </div>
 
-      {/* Adaptive Inspection Lightbox Modal (16:10 Landscape or 9:16 Portrait) */}
-      {selectedProof && (
+      {/* Long-Form Analytics Lightbox Modal */}
+      {selectedImage && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={selectedProof.item.alt}
+          aria-label={selectedImage.alt}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
-          onClick={() => setSelectedProof(null)}
+          onClick={() => setSelectedImage(null)}
         >
           <div
-            className={`relative w-full rounded-2xl border border-white/15 bg-[#101012] p-3 sm:p-4 shadow-[0_25px_75px_rgba(0,0,0,0.95)] ${
-              selectedProof.kind === "long" ? "max-w-3xl" : "max-w-[320px] sm:max-w-[350px]"
-            }`}
+            className="relative w-full max-w-3xl rounded-2xl border border-white/15 bg-[#101012] p-3 sm:p-4 shadow-[0_25px_75px_rgba(0,0,0,0.95)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 pb-3 px-1">
               <div className="flex items-center gap-2 min-w-0">
                 <ShieldCheck className="w-4 h-4 text-[#00b67a] shrink-0" />
                 <span className="text-xs sm:text-sm font-semibold text-[#f7f4ef] truncate">
-                  {selectedProof.item.alt}
+                  {selectedImage.alt}
                 </span>
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedProof(null)}
+                onClick={() => setSelectedImage(null)}
                 aria-label="Close analytics preview"
                 className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 flex items-center justify-center text-[#aaa6a0] hover:text-white transition-colors shrink-0"
               >
@@ -291,21 +281,15 @@ export function ProofInMotion() {
               </button>
             </div>
 
-            {selectedProof.kind === "long" ? (
-              <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-white/[0.08] bg-[#080808]">
-                <Image
-                  src={selectedProof.item.src}
-                  alt={selectedProof.item.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 768px"
-                  className="object-contain"
-                />
-              </div>
-            ) : (
-              <div className="relative w-full aspect-[9/16] rounded-xl overflow-hidden border border-white/[0.08] bg-[#080808]">
-                <ShortFormProofContent item={selectedProof.item} idPrefix="modal" />
-              </div>
-            )}
+            <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-white/[0.08] bg-[#080808]">
+              <Image
+                src={selectedImage.src}
+                alt={selectedImage.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 768px"
+                className="object-contain"
+              />
+            </div>
           </div>
         </div>
       )}
