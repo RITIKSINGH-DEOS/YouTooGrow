@@ -20,11 +20,12 @@ interface QuizQuestion {
 const templateQuestions: QuizQuestion[] = [
   {
     id: 1,
-    question: "Are you an online or local business?",
-    hint: "Select the operational model that best describes your business.",
+    question: "Are you growing a business or looking for a channel audit?",
+    hint: "Select your business type to grow via YouTube, or choose a standalone paid channel audit.",
     options: [
-      { id: "A", label: "Online Business", sublabel: "SaaS, Creator, Agency, Consulting, E-commerce" },
+      { id: "A", label: "Online Business", sublabel: "SaaS, Creator, Agency, Consulting, E-commerce — Grow via YouTube" },
       { id: "B", label: "Local Business", sublabel: "Physical clinic, Regional firm, Local service provider" },
+      { id: "C", label: "Channel Audit Only", sublabel: "One-time paid channel review — exact feedback on what to fix and improve" },
     ],
   },
   {
@@ -175,7 +176,7 @@ export function QualificationQuiz() {
                     Question {currentStep + 1} of {templateQuestions.length}
                   </span>
                   <span className="text-[11px] text-[#55524e]">
-                    Press A, B or click option
+                    Press {activeQuestion.options.map((opt) => opt.id).join(", ")} or click option
                   </span>
                 </div>
 
