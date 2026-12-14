@@ -86,7 +86,7 @@ export function GrowthConvergence() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#070709] py-16 md:py-24 overflow-hidden border-t border-white/[0.06] select-none"
+      className="relative bg-[#070709] pt-16 pb-8 md:pt-24 md:pb-10 overflow-hidden border-t border-white/[0.06] select-none"
       id="contact"
       aria-label="YouTooGrow Content Growth Engine"
     >

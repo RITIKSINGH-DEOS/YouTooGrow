@@ -5,6 +5,7 @@ import { ProcessSection } from "@/components/workflow/process-section";
 import { ProofInMotion } from "@/components/proof/proof-in-motion";
 import { OperatorProofSection } from "@/components/operator-proof/operator-proof-section";
 import { GrowthConvergence } from "@/components/growth-convergence/growth-convergence";
+import { FaqsSection } from "@/components/faqs/faqs-section";
 import { Footer } from "@/components/navigation/footer";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
@@ -50,9 +51,14 @@ export default function HomePage() {
 
         {/* 7. Animated Growth Convergence Engine */}
         <GrowthConvergence />
+
+        {/* 8. Frequently Asked Questions */}
+        <RevealOnScroll>
+          <FaqsSection />
+        </RevealOnScroll>
       </main>
 
-      {/* 8. Footer */}
+      {/* 9. Footer */}
       <Footer />
     </div>
   );
