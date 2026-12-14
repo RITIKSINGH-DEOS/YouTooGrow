@@ -858,11 +858,11 @@ export function GrowthConvergence() {
           {/* Centered Pill Badge */}
           <Link
             href="mailto:contact@youtoogrow.com?subject=Strategy%20Call%20Application%20-%20YouTooGrow"
-            className="group relative z-10 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#070709] hover:bg-[#101014] border border-white/[0.12] hover:border-[#ff2626]/50 text-xs sm:text-sm font-semibold text-[#f7f4ef] shadow-lg hover:shadow-[0_0_25px_rgba(255,38,38,0.25)] transition-all duration-300"
+            className="group relative z-10 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 min-[390px]:px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#070709] hover:bg-[#101014] border border-white/[0.12] hover:border-[#ff2626]/50 text-[10px] min-[375px]:text-[11px] sm:text-sm font-semibold text-[#f7f4ef] shadow-lg hover:shadow-[0_0_25px_rgba(255,38,38,0.25)] transition-all duration-300 max-w-full"
           >
-            <TrendingUp className="w-3.5 h-3.5 text-[#ff2626] shrink-0 group-hover:scale-110 transition-transform duration-200" />
-            <span className="leading-none flex items-center gap-1">
-              <span>Ready to become the #1 name in your</span>
+            <TrendingUp className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ff2626] shrink-0 group-hover:scale-110 transition-transform duration-200" />
+            <span className="leading-none whitespace-nowrap">
+              Ready to become the #1 name in your{" "}
               <span className="font-serif italic font-normal text-[#ff2626]">
                 industry?
               </span>
