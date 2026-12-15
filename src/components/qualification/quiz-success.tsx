@@ -16,7 +16,7 @@ export function QuizSuccess({
 
   return (
     <div className="py-8 sm:py-10 text-center space-y-5 animate-in fade-in duration-300 max-w-lg mx-auto">
-      <div className="w-14 h-14 rounded-full border-2 border-[#ff2626] flex items-center justify-center text-[#ff2626] mx-auto shadow-[0_0_24px_rgba(255,38,38,0.22)]">
+      <div className="w-14 h-14 rounded-full border-2 border-[#00b67a] bg-[#00b67a]/10 flex items-center justify-center text-[#00b67a] mx-auto shadow-[0_0_24px_rgba(0,182,122,0.28)]">
         <Check className="w-7 h-7 stroke-[2.2]" />
       </div>
 
@@ -41,7 +41,7 @@ export function QuizSuccess({
             </p>
             {displayDate && displayTime && (
               <div className="pt-1">
-                <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#ff2626]/10 border border-[#ff2626]/35 text-xs sm:text-sm font-semibold text-[#ff6b6b]">
+                <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#00b67a]/10 border border-[#00b67a]/35 text-xs sm:text-sm font-semibold text-[#34d399]">
                   {displayDate} · {displayTime} (IST)
                 </span>
               </div>
