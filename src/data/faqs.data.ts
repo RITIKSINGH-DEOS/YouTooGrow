@@ -2,43 +2,41 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
+  ctaLabel?: string;
+  ctaHref?: string;
 }
 
 export const faqItems: FaqItem[] = [
   {
     id: "faq-1",
-    question: "How does YouTooGrow's done-for-you YouTube growth system work?",
+    question: "Who can benefit from your YouTube growth services?",
     answer:
-      "We manage the entire YouTube production and growth pipeline end-to-end — outlier topic research, retention scripting, 4K pacing-first editing, click-tested thumbnails, SEO optimization, and channel analytics. Your only job is recording from clear, guided talking points.",
+      "Online and local businesses, entrepreneurs, creators, and influencers looking to grow their brand, audience, or revenue through YouTube.",
   },
   {
     id: "faq-2",
-    question: "How much of my time is required each month?",
+    question: "Do I need an existing YouTube channel to get started?",
     answer:
-      "Typically around 2 hours per month for recording. Everything else — researching winning angles, scripting hooks, editing, thumbnail packaging, scheduling uploads, and weekly telemetry reviews — is handled by our in-house team.",
+      "No. We help both new and existing YouTube channels grow with customized strategies.",
   },
   {
     id: "faq-3",
-    question: "Do you handle both Long-Form videos and YouTube Shorts?",
+    question: "What will I need to do as a client?",
     answer:
-      "Yes. We build growth engines combining high-retention Long-Form authority videos and viral-engineered YouTube Shorts so fast Shorts discovery feeds consistent traffic into high-trust Long-Form views.",
+      "You simply record the videos using our guidance. We handle everything from research and scripting to editing, publishing, and growth optimization.",
   },
   {
     id: "faq-4",
-    question: "Who is this best suited for — new channels or existing creators?",
+    question: "How long does it take to see results?",
     answer:
-      "Our system is built for creators, founders, and subject-matter experts who want predictable organic reach and are committed to turning YouTube into a long-term distribution and brand asset.",
+      "YouTube growth is a long-term process, but our proven strategies and frameworks are designed to accelerate your growth and achieve results faster.",
   },
   {
     id: "faq-5",
-    question: "How long does it take to see measurable channel traction?",
+    question: "How much do your services cost?",
     answer:
-      "Early click-through rate and retention improvements typically show within the first few uploads as packaging and pacing dial in. Compounding browse and search momentum builds across a focused 60 to 90-day cycle.",
-  },
-  {
-    id: "faq-6",
-    question: "What happens on the initial strategy call?",
-    answer:
-      "We review your niche, current content bottlenecks, and growth goals, share outlier opportunities we spotted for your channel, and walk through how our production workflow would plug into your schedule.",
+      "Our pricing depends on your goals and requirements. Book a Call with us to discuss a customized growth plan and pricing.",
+    ctaLabel: "Book a Call",
+    ctaHref: "#strategy-call",
   },
 ];
