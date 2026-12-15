@@ -160,7 +160,7 @@ export function GrowthConvergence() {
           {/* ============================================================ */}
           <div className="absolute top-[96px] left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
             <Link
-              href="mailto:contact@youtoogrow.com?subject=Strategy%20Call%20Application%20-%20YouTooGrow"
+              href="#strategy-call"
               className={`group relative flex flex-col items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-[#f83232] via-[#e61919] to-[#b30808] text-white shadow-[0_0_22px_rgba(255,38,38,0.35),0_6px_20px_rgba(0,0,0,0.6),inset_0_2px_3px_rgba(255,255,255,0.3),inset_0_-3px_6px_rgba(0,0,0,0.5)] hover:shadow-[0_0_32px_rgba(255,38,38,0.55),0_8px_25px_rgba(0,0,0,0.7),inset_0_2px_3px_rgba(255,255,255,0.4)] hover:scale-105 active:scale-95 transition-all duration-700 cubic-bezier(0.34, 1.56, 0.64, 1) cursor-pointer select-none ${
                 step >= 3
                   ? "scale-100 opacity-100 pointer-events-auto"
@@ -653,7 +653,7 @@ export function GrowthConvergence() {
             {/* Mobile Top Circular BOOK A CALL Button (reveals when step >= 3) */}
             <div className="absolute top-[17.5%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
               <Link
-                href="mailto:contact@youtoogrow.com?subject=Strategy%20Call%20Application%20-%20YouTooGrow"
+                href="#strategy-call"
                 className={`group relative flex flex-col items-center justify-center w-[88px] h-[88px] rounded-full bg-gradient-to-b from-[#f83232] via-[#e61919] to-[#b30808] text-white shadow-[0_0_20px_rgba(255,38,38,0.35),0_5px_16px_rgba(0,0,0,0.6),inset_0_1.5px_2px_rgba(255,255,255,0.3),inset_0_-2px_5px_rgba(0,0,0,0.5)] hover:shadow-[0_0_28px_rgba(255,38,38,0.5),0_6px_18px_rgba(0,0,0,0.7)] active:scale-95 transition-all duration-700 cubic-bezier(0.34, 1.56, 0.64, 1) cursor-pointer select-none ${
                   step >= 3
                     ? "scale-100 opacity-100 pointer-events-auto"
@@ -895,7 +895,7 @@ export function GrowthConvergence() {
 
           {/* Centered Pill Badge */}
           <Link
-            href="mailto:contact@youtoogrow.com?subject=Strategy%20Call%20Application%20-%20YouTooGrow"
+            href="#strategy-call"
             className="group relative z-10 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 min-[390px]:px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#070709] hover:bg-[#101014] border border-white/[0.12] hover:border-[#ff2626]/50 text-[10px] min-[375px]:text-[11px] sm:text-sm font-semibold text-[#f7f4ef] shadow-lg hover:shadow-[0_0_25px_rgba(255,38,38,0.25)] transition-all duration-300 max-w-full"
           >
             <TrendingUp className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#ff2626] shrink-0 group-hover:scale-110 transition-transform duration-200" />
