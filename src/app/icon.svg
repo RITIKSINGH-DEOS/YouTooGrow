@@ -1,68 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="ytgBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#19191e" />
-      <stop offset="100%" stop-color="#070709" />
-    </linearGradient>
-    <radialGradient id="ytgRedAura" cx="76%" cy="28%" r="60%">
-      <stop offset="0%" stop-color="#ff2626" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#ff2626" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="ytgBorder" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
-      <stop offset="55%" stop-color="#ff2626" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#ff2626" stop-opacity="0.22" />
-    </linearGradient>
-    <linearGradient id="ytgRed" x1="14" y1="52" x2="54" y2="12" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#e01212" />
-      <stop offset="55%" stop-color="#ff2626" />
-      <stop offset="100%" stop-color="#ff4848" />
-    </linearGradient>
-    <clipPath id="ytgCircleClip">
-      <circle cx="31" cy="35" r="18.9" />
-    </clipPath>
-    <mask id="ytgRingMask">
-      <rect width="64" height="64" fill="#ffffff" />
-      <!-- Clean obsidian channel separating white Y pillar from crimson G ring -->
-      <path
-        d="M 11.4 16.0 H 18.6 L 34.4 31.8 V 54.4 H 27.6 V 35.6 L 11.4 19.4 Z"
-        fill="#000000"
-        stroke="#000000"
-        stroke-width="4.8"
-        stroke-linejoin="round"
-      />
-    </mask>
-  </defs>
-
-  <!-- Full-Bleed Solid Obsidian Squircle (Crisp on Light & Dark Browser Tabs) -->
-  <rect x="0.5" y="0.5" width="63" height="63" rx="15.5" fill="url(#ytgBg)" />
-  <rect x="0.5" y="0.5" width="63" height="63" rx="15.5" fill="url(#ytgRedAura)" />
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#ytgBorder)" stroke-width="1.5" />
-
-  <!-- Subtle Top Specular Sheen -->
-  <path d="M 16 2.5 H 48" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1" stroke-linecap="round" />
-
-  <!-- Crimson Circular G Enclosure with Seamless Clipped Horizontal Shelf -->
-  <g mask="url(#ytgRingMask)" clip-path="url(#ytgCircleClip)">
-    <path
-      d="M 34.4 19.9 A 15.5 15.5 0 1 0 46.3 37.4"
-      stroke="url(#ytgRed)"
-      stroke-width="6.8"
-      stroke-linecap="butt"
-    />
-    <rect x="39.2" y="32.4" width="11.2" height="6.4" fill="url(#ytgRed)" />
-  </g>
-
-  <!-- Interlocked Warm Off-White Y + T Pillar -->
+  <circle cx="32" cy="32" r="31" fill="#E81615" />
   <path
-    d="M 11.4 16.0 H 18.6 L 34.4 31.8 V 53.9 H 27.6 V 35.6 L 11.4 19.4 Z"
-    fill="#f7f4ef"
+    fill="#FFFFFF"
+    d="M15.0 22.0H19.3L22.6 28.7H23.0L26.3 22.0H30.6L24.7 34.0V42.0H20.9V34.0L15.0 22.0Z"
   />
-
-  <!-- Crimson Growth Arrow Seamlessly Emerging Out of Center Fork Through G Gap -->
   <path
-    d="M 29.4 31.6 L 45.6 17.0 L 49.6 21.0 L 34.4 36.2 L 29.4 31.6 Z"
-    fill="url(#ytgRed)"
+    fill="#FFFFFF"
+    d="M45.0 28.0H48.7C48.0 23.9 45.0 21.7 40.9 21.7C35.7 21.7 31.8 26.1 31.8 32.0C31.8 37.9 35.7 42.3 40.7 42.3C43.5 42.3 45.2 41.4 46.2 40.4L46.5 42.0H49.0V31.3H40.6V34.7H45.4V35.8C44.9 37.8 43.3 38.9 40.9 38.9C37.6 38.9 35.5 36.0 35.5 32.0C35.5 28.0 37.6 25.1 40.9 25.1C43.2 25.1 44.5 26.2 45.0 28.0Z"
   />
-  <polygon points="53.4,12.2 40.6,14.2 51.4,25.0" fill="url(#ytgRed)" />
 </svg>
