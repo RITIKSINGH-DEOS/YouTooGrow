@@ -43,7 +43,7 @@ export function Navbar() {
             href="#contact"
             className="group relative inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#ff2626] hover:bg-[#d90808] text-white transition-all duration-200 shadow-[0_0_20px_rgba(255,38,38,0.25)] hover:shadow-[0_0_30px_rgba(255,38,38,0.4)]"
           >
-            <span>Book a Strategy Call</span>
+            <span>Book a Call</span>
             <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
           </Link>
         </div>

@@ -81,7 +81,7 @@ export function HeroSection() {
               className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent skew-x-[-20deg] pointer-events-none"
               aria-hidden="true"
             />
-            <span className="relative z-10">Book a Strategy Call</span>
+            <span className="relative z-10">Book a Call</span>
             <ArrowUpRight className="relative z-10 w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
         </div>
