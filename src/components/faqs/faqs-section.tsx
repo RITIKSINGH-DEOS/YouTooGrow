@@ -1,8 +1,31 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { HelpCircle, Plus } from "lucide-react";
 import { faqItems } from "@/data/faqs.data";
+
+function renderAnswerWithCta(answer: string, ctaLabel?: string, ctaHref?: string) {
+  if (!ctaLabel || !ctaHref || !answer.includes(ctaLabel)) {
+    return answer;
+  }
+  const idx = answer.indexOf(ctaLabel);
+  const before = answer.slice(0, idx);
+  const after = answer.slice(idx + ctaLabel.length);
+
+  return (
+    <>
+      {before}
+      <Link
+        href={ctaHref}
+        className="font-bold text-[#f7f4ef] hover:text-[#ff4d4d] underline decoration-[#ff2626]/60 underline-offset-4 transition-colors"
+      >
+        {ctaLabel}
+      </Link>
+      {after}
+    </>
+  );
+}
 
 export function FaqsSection() {
   const [openId, setOpenId] = useState<string | null>(faqItems[0]?.id ?? null);
@@ -40,7 +63,7 @@ export function FaqsSection() {
           </h2>
         </div>
 
-        {/* Interactive 6-Item Accordion */}
+        {/* Interactive FAQ Accordion */}
         <div className="space-y-3 sm:space-y-3.5">
           {faqItems.map((item, idx) => {
             const isOpen = openId === item.id;
@@ -103,7 +126,7 @@ export function FaqsSection() {
                   <div className="overflow-hidden">
                     <div className="pl-[52px] pr-5 sm:pl-[60px] sm:pr-6 pb-5 pt-0">
                       <p className="text-xs sm:text-sm text-[#aaa6a0] leading-relaxed border-t border-white/[0.06] pt-3.5">
-                        {item.answer}
+                        {renderAnswerWithCta(item.answer, item.ctaLabel, item.ctaHref)}
                       </p>
                     </div>
                   </div>
