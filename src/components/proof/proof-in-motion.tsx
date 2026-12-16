@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ShieldCheck, X, ZoomIn } from "lucide-react";
 import { shortsProofItems } from "@/data/shorts-proof.data";
@@ -13,14 +14,21 @@ interface ProofImage {
 }
 
 const longFormProofImages: ProofImage[] = [
-  { id: "proof-1", src: "/images/proof/analytics-1.png", alt: "YouTube Studio 157K Views Analytics" },
-  { id: "proof-2", src: "/images/proof/analytics-2.png", alt: "YouTube Studio 284K Views Client Acquisition Analytics" },
-  { id: "proof-3", src: "/images/proof/analytics-3.png", alt: "YouTube Studio 89K Views Outlier Telemetry" },
-  { id: "proof-4", src: "/images/proof/analytics-4.png", alt: "YouTube Studio 412K Views Compounding Growth" },
-  { id: "proof-5", src: "/images/proof/analytics-5.png", alt: "YouTube Studio 64K Views Narrative Pacing" },
-  { id: "proof-7", src: "/images/proof/analytics-7.png", alt: "YouTube Studio 138K Views Referral Flywheel" },
-  { id: "proof-9", src: "/images/proof/analytics-9.png", alt: "YouTube Studio 521K Views Channel Scale" },
-  { id: "proof-10", src: "/images/proof/analytics-10.png", alt: "YouTube Studio 73K Views Founder Audit" },
+  { id: "proof-1", src: "/images/proof/real-proof-01-140k-views.png", alt: "1.4L Views (+1.3L) · 13.4L Impressions · +992 Subs" },
+  { id: "proof-2", src: "/images/proof/real-proof-08-reach-3l-ctr10.png", alt: "3.0L Impressions · 10.2% CTR · 50% Browse Features" },
+  { id: "proof-3", src: "/images/proof/real-proof-11-retention-10min.png", alt: "3:40 Avg View Duration (10:35 Video) · 93.5% Likes" },
+  { id: "proof-4", src: "/images/proof/real-proof-03-40k-browse.png", alt: "39.9K Views · 11.3% CTR · 76% Browse Features" },
+  { id: "proof-5", src: "/images/proof/real-proof-15-rpm-cpm.png", alt: "₹82.90 RPM · ₹169.19 Advertiser CPM" },
+  { id: "proof-6", src: "/images/proof/real-proof-02-18x-outlier.png", alt: "34.4K Views (18.2x Typical) · 11.7% CTR · 2.6L Impressions" },
+  { id: "proof-7", src: "/images/proof/real-proof-12-retention-58pct.png", alt: "58% Average Retention · 95.5% Likes Ratio" },
+  { id: "proof-8", src: "/images/proof/real-proof-09-reach-suggested.png", alt: "2.9L Impressions · 9.8% CTR · 50% Suggested Traffic" },
+  { id: "proof-9", src: "/images/proof/real-proof-04-14pct-ctr.png", alt: "14.8% CTR (4.4x Typical) · 86% Browse Appeal" },
+  { id: "proof-10", src: "/images/proof/real-proof-14-likes-100pct.png", alt: "100.0% Positive Likes (+2.1%) · 37% Retention" },
+  { id: "proof-11", src: "/images/proof/real-proof-05-22k-new-viewers.png", alt: "21.9K Views · 11.6% CTR · 90.6% New Viewers" },
+  { id: "proof-12", src: "/images/proof/real-proof-07-reach-13l-impr.png", alt: "13.4L Impressions · 9.9% CTR · 74% Search Discovery" },
+  { id: "proof-13", src: "/images/proof/real-proof-13-retention-hold.png", alt: "58% Steady Retention Curve · 94.4% Likes" },
+  { id: "proof-14", src: "/images/proof/real-proof-06-4x-browse-scale.png", alt: "13.2K Views (4x Typical) · 9.0% CTR · 73% Browse" },
+  { id: "proof-15", src: "/images/proof/real-proof-10-reach-11pct-ctr.png", alt: "2.6L Impressions · 11.7% CTR · 87% Search Intent" },
 ];
 
 function YouTubePlayMark({ className = "w-5 h-5" }: { className?: string }) {
@@ -47,14 +55,14 @@ function ProofTile({
       type="button"
       onClick={() => onSelect(item)}
       aria-label={`Inspect ${item.alt}`}
-      className="relative w-[230px] sm:w-[260px] md:w-[280px] aspect-[16/10] rounded-lg sm:rounded-xl overflow-hidden border border-white/[0.09] hover:border-[#ff2626]/70 shadow-[0_8px_24px_rgba(0,0,0,0.6)] hover:shadow-[0_12px_32px_rgba(255,38,38,0.22)] transition-all duration-300 shrink-0 bg-[#0e0e0e] group/tile text-left focus:outline-none"
+      className="relative w-[240px] sm:w-[270px] md:w-[290px] aspect-[3/2] rounded-lg sm:rounded-xl overflow-hidden border border-white/[0.09] hover:border-[#ff2626]/70 shadow-[0_8px_24px_rgba(0,0,0,0.6)] hover:shadow-[0_12px_32px_rgba(255,38,38,0.22)] transition-all duration-300 shrink-0 bg-[#0f0f0f] group/tile text-left focus:outline-none"
     >
       <Image
         src={item.src}
         alt={item.alt}
         fill
-        sizes="(max-width: 768px) 230px, 280px"
-        className="object-cover group-hover/tile:scale-105 transition-transform duration-500"
+        sizes="(max-width: 768px) 240px, 290px"
+        className="object-contain group-hover/tile:scale-[1.03] transition-transform duration-500"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-white/[0.05] opacity-0 group-hover/tile:opacity-100 transition-opacity duration-300 flex items-end justify-between p-2.5">
         <span className="text-[10px] font-medium text-white/90 truncate pr-2">{item.alt}</span>
@@ -101,19 +109,20 @@ export function ProofInMotion() {
     setActiveShortIndex(closestIndex);
   };
 
-  // Staggered order for each track so each lane has a unique starting view
-  const row1 = [...longFormProofImages, ...longFormProofImages];
-  const row2 = [
-    ...longFormProofImages.slice(3),
-    ...longFormProofImages.slice(0, 3),
-    ...longFormProofImages.slice(3),
-    ...longFormProofImages.slice(0, 3),
-  ];
-  const row3 = [
-    ...longFormProofImages.slice(5),
-    ...longFormProofImages.slice(0, 5),
-    ...longFormProofImages.slice(5),
-    ...longFormProofImages.slice(0, 5),
+  // Offset and counter-order tracks so adjacent rows never mirror each other mid-scroll
+  const trackOrder = (offset: number, reverse = false) => {
+    const rotated = [
+      ...longFormProofImages.slice(offset),
+      ...longFormProofImages.slice(0, offset),
+    ];
+    const seq = reverse ? [...rotated].reverse() : rotated;
+    return [...seq, ...seq];
+  };
+
+  const marqueeTracks = [
+    { id: "r1", items: trackOrder(0), motionClass: "animate-marquee-left-medium", duration: "76s" },
+    { id: "r2", items: trackOrder(5, true), motionClass: "animate-marquee-right-medium", duration: "84s" },
+    { id: "r3", items: trackOrder(10), motionClass: "animate-marquee-left", duration: "70s" },
   ];
 
   return (
@@ -168,53 +177,30 @@ export function ProofInMotion() {
           </div>
         </div>
 
-        {/* Track 1: Moves Left */}
-        <div className="relative w-full overflow-hidden mb-2.5 sm:mb-3 group select-none">
-          <div className="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#080808] to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#080808] to-transparent z-10 pointer-events-none" />
+        {marqueeTracks.map((track, trackIdx) => (
+          <div
+            key={track.id}
+            className={`relative w-full overflow-hidden group select-none ${
+              trackIdx < marqueeTracks.length - 1 ? "mb-2.5 sm:mb-3" : ""
+            }`}
+          >
+            <div className="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#080808] to-transparent z-10 pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#080808] to-transparent z-10 pointer-events-none" />
 
-          <div className="flex gap-3 w-max animate-marquee-left-medium group-hover:[animation-play-state:paused]">
-            {row1.map((item, idx) => (
-              <ProofTile
-                key={`r1-${item.id}-${idx}`}
-                item={item}
-                onSelect={setSelectedImage}
-              />
-            ))}
+            <div
+              className={`flex gap-3 w-max ${track.motionClass} group-hover:[animation-play-state:paused]`}
+              style={{ animationDuration: track.duration }}
+            >
+              {track.items.map((item, idx) => (
+                <ProofTile
+                  key={`${track.id}-${item.id}-${idx}`}
+                  item={item}
+                  onSelect={setSelectedImage}
+                />
+              ))}
+            </div>
           </div>
-        </div>
-
-        {/* Track 2: Moves Right */}
-        <div className="relative w-full overflow-hidden mb-2.5 sm:mb-3 group select-none">
-          <div className="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#080808] to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#080808] to-transparent z-10 pointer-events-none" />
-
-          <div className="flex gap-3 w-max animate-marquee-right-medium group-hover:[animation-play-state:paused]">
-            {row2.map((item, idx) => (
-              <ProofTile
-                key={`r2-${item.id}-${idx}`}
-                item={item}
-                onSelect={setSelectedImage}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Track 3: Moves Left */}
-        <div className="relative w-full overflow-hidden group select-none">
-          <div className="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#080808] to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#080808] to-transparent z-10 pointer-events-none" />
-
-          <div className="flex gap-3 w-max animate-marquee-left group-hover:[animation-play-state:paused]">
-            {row3.map((item, idx) => (
-              <ProofTile
-                key={`r3-${item.id}-${idx}`}
-                item={item}
-                onSelect={setSelectedImage}
-              />
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Subtle Section Divider */}
@@ -248,48 +234,51 @@ export function ProofInMotion() {
         </div>
       </div>
 
-      {/* Long-Form Analytics Lightbox Modal */}
-      {selectedImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedImage.alt}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
-          onClick={() => setSelectedImage(null)}
-        >
+      {/* Long-Form Analytics Lightbox Modal (portaled outside transformed ancestors so fixed inset-0 centers to viewport) */}
+      {selectedImage &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="relative w-full max-w-3xl rounded-2xl border border-white/15 bg-[#101012] p-3 sm:p-4 shadow-[0_25px_75px_rgba(0,0,0,0.95)]"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedImage.alt}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
+            onClick={() => setSelectedImage(null)}
           >
-            <div className="flex items-center justify-between gap-4 pb-3 px-1">
-              <div className="flex items-center gap-2 min-w-0">
-                <ShieldCheck className="w-4 h-4 text-[#00b67a] shrink-0" />
-                <span className="text-xs sm:text-sm font-semibold text-[#f7f4ef] truncate">
-                  {selectedImage.alt}
-                </span>
+            <div
+              className="relative w-full max-w-3xl rounded-2xl border border-white/15 bg-[#101012] p-3 sm:p-4 shadow-[0_25px_75px_rgba(0,0,0,0.95)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-4 pb-3 px-1">
+                <div className="flex items-center gap-2 min-w-0">
+                  <ShieldCheck className="w-4 h-4 text-[#00b67a] shrink-0" />
+                  <span className="text-xs sm:text-sm font-semibold text-[#f7f4ef] truncate">
+                    {selectedImage.alt}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedImage(null)}
+                  aria-label="Close analytics preview"
+                  className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 flex items-center justify-center text-[#aaa6a0] hover:text-white transition-colors shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedImage(null)}
-                aria-label="Close analytics preview"
-                className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 flex items-center justify-center text-[#aaa6a0] hover:text-white transition-colors shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
-            <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border border-white/[0.08] bg-[#080808]">
-              <Image
-                src={selectedImage.src}
-                alt={selectedImage.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 768px"
-                className="object-contain"
-              />
+              <div className="relative w-full aspect-[3/2] rounded-xl overflow-hidden border border-white/[0.08] bg-[#0f0f0f]">
+                <Image
+                  src={selectedImage.src}
+                  alt={selectedImage.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 768px"
+                  className="object-contain"
+                />
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
