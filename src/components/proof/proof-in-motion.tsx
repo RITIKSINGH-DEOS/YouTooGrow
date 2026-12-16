@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ShieldCheck, X, ZoomIn } from "lucide-react";
-import { shortsProofItems } from "@/data/shorts-proof.data";
-import { ShortFormProofCard, ShortsLogoMark } from "./short-form-proof-card";
+import { ShortFormProofShowcase, ShortsLogoMark } from "./short-form-proof-card";
 
 interface ProofImage {
   id: string;
@@ -74,10 +73,53 @@ function ProofTile({
   );
 }
 
+/** Rotate and optionally reverse sequence so adjacent marquee rows never lock in vertical alignment. */
+function buildDoubledSequence<T>(items: T[], offset: number, reverse = false): T[] {
+  const rotated = [...items.slice(offset), ...items.slice(0, offset)];
+  const seq = reverse ? [...rotated].reverse() : rotated;
+  return [...seq, ...seq];
+}
+
+function MarqueeLane<T extends { id: string }>({
+  trackId,
+  items,
+  motionClass,
+  duration,
+  withBottomGap,
+  renderItem,
+}: {
+  trackId: string;
+  items: T[];
+  motionClass: string;
+  duration: string;
+  withBottomGap: boolean;
+  renderItem: (item: T) => React.ReactNode;
+}) {
+  return (
+    <div
+      className={`relative w-full overflow-hidden group select-none ${
+        withBottomGap ? "mb-2.5 sm:mb-3" : ""
+      }`}
+    >
+      <div className="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#080808] to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#080808] to-transparent z-10 pointer-events-none" />
+
+      <div
+        className={`flex gap-3 w-max ${motionClass} group-hover:[animation-play-state:paused]`}
+        style={{ animationDuration: duration }}
+      >
+        {items.map((item, idx) => (
+          <div key={`${trackId}-${item.id}-${idx}`} className="shrink-0">
+            {renderItem(item)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ProofInMotion() {
   const [selectedImage, setSelectedImage] = useState<ProofImage | null>(null);
-  const [activeShortIndex, setActiveShortIndex] = useState(0);
-  const shortsScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!selectedImage) return;
@@ -88,41 +130,10 @@ export function ProofInMotion() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedImage]);
 
-  const handleShortsScroll = () => {
-    if (!shortsScrollRef.current) return;
-    const container = shortsScrollRef.current;
-    const containerCenter = container.scrollLeft + container.clientWidth / 2;
-    const cards = container.querySelectorAll<HTMLElement>("[data-short-proof-card]");
-
-    let closestIndex = 0;
-    let minDistance = Infinity;
-
-    cards.forEach((card, idx) => {
-      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-      const distance = Math.abs(containerCenter - cardCenter);
-      if (distance < minDistance) {
-        minDistance = distance;
-        closestIndex = idx;
-      }
-    });
-
-    setActiveShortIndex(closestIndex);
-  };
-
-  // Offset and counter-order tracks so adjacent rows never mirror each other mid-scroll
-  const trackOrder = (offset: number, reverse = false) => {
-    const rotated = [
-      ...longFormProofImages.slice(offset),
-      ...longFormProofImages.slice(0, offset),
-    ];
-    const seq = reverse ? [...rotated].reverse() : rotated;
-    return [...seq, ...seq];
-  };
-
-  const marqueeTracks = [
-    { id: "r1", items: trackOrder(0), motionClass: "animate-marquee-left-medium", duration: "76s" },
-    { id: "r2", items: trackOrder(5, true), motionClass: "animate-marquee-right-medium", duration: "84s" },
-    { id: "r3", items: trackOrder(10), motionClass: "animate-marquee-left", duration: "70s" },
+  const longFormTracks = [
+    { id: "lf-1", items: buildDoubledSequence(longFormProofImages, 0), motionClass: "animate-marquee-left-medium", duration: "76s" },
+    { id: "lf-2", items: buildDoubledSequence(longFormProofImages, 5, true), motionClass: "animate-marquee-right-medium", duration: "84s" },
+    { id: "lf-3", items: buildDoubledSequence(longFormProofImages, 10), motionClass: "animate-marquee-left", duration: "70s" },
   ];
 
   return (
@@ -161,7 +172,7 @@ export function ProofInMotion() {
       </div>
 
       {/* ================================================================ */}
-      {/* PART 1: LONG-FORM PROOF (16:10 Moving Studio Marquee)            */}
+      {/* PART 1: LONG-FORM PROOF (3:2 Real Studio Marquee + Lightbox)     */}
       {/* ================================================================ */}
       <div>
         <div className="text-center px-4 mb-5 sm:mb-6">
@@ -177,29 +188,16 @@ export function ProofInMotion() {
           </div>
         </div>
 
-        {marqueeTracks.map((track, trackIdx) => (
-          <div
+        {longFormTracks.map((track, idx) => (
+          <MarqueeLane
             key={track.id}
-            className={`relative w-full overflow-hidden group select-none ${
-              trackIdx < marqueeTracks.length - 1 ? "mb-2.5 sm:mb-3" : ""
-            }`}
-          >
-            <div className="absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#080808] to-transparent z-10 pointer-events-none" />
-            <div className="absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#080808] to-transparent z-10 pointer-events-none" />
-
-            <div
-              className={`flex gap-3 w-max ${track.motionClass} group-hover:[animation-play-state:paused]`}
-              style={{ animationDuration: track.duration }}
-            >
-              {track.items.map((item, idx) => (
-                <ProofTile
-                  key={`${track.id}-${item.id}-${idx}`}
-                  item={item}
-                  onSelect={setSelectedImage}
-                />
-              ))}
-            </div>
-          </div>
+            trackId={track.id}
+            items={track.items}
+            motionClass={track.motionClass}
+            duration={track.duration}
+            withBottomGap={idx < longFormTracks.length - 1}
+            renderItem={(item) => <ProofTile item={item} onSelect={setSelectedImage} />}
+          />
         ))}
       </div>
 
@@ -209,29 +207,22 @@ export function ProofInMotion() {
       </div>
 
       {/* ================================================================ */}
-      {/* PART 2: SHORT-FORM PROOF (9:16 Vertical Shorts Telemetry Cards)  */}
+      {/* PART 2: SHORT-FORM PROOF (Editorial Split Interactive Showcase)  */}
       {/* ================================================================ */}
       <div className="max-w-6xl mx-auto px-6 sm:px-8">
-        <div className="flex items-center justify-center gap-2.5 mb-6 sm:mb-7">
-          <ShortsLogoMark className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-          <h3 className="text-base sm:text-lg md:text-xl font-bold tracking-tight text-[#f7f4ef]">
-            Short-Form Proof
-          </h3>
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="flex items-center justify-center gap-2.5">
+            <ShortsLogoMark className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+            <h3 className="text-base sm:text-lg md:text-xl font-bold tracking-tight text-[#f7f4ef]">
+              Short-Form Proof
+            </h3>
+          </div>
+          <p className="text-xs sm:text-sm text-[#9c9890] mt-1.5">
+            Select any verified Short or channel milestone to inspect full analytics
+          </p>
         </div>
 
-        <div
-          ref={shortsScrollRef}
-          onScroll={handleShortsScroll}
-          className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory scroll-smooth pb-3 pt-1 px-6 -mx-6 sm:px-0 sm:mx-0"
-        >
-          {shortsProofItems.map((item, idx) => (
-            <ShortFormProofCard
-              key={item.id}
-              item={item}
-              isFocused={idx === activeShortIndex}
-            />
-          ))}
-        </div>
+        <ShortFormProofShowcase />
       </div>
 
       {/* Long-Form Analytics Lightbox Modal (portaled outside transformed ancestors so fixed inset-0 centers to viewport) */}
