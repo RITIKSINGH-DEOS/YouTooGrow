@@ -46,60 +46,62 @@ export function OperatorProofSection() {
           </h2>
         </div>
 
-        {/* Viewer Comment Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        {/* Compact, Crisp Viewer Comment Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
           {viewerComments.map((item) => (
             <div
               key={item.id}
-              className="relative rounded-2xl border border-white/[0.09] hover:border-[#ff2626]/45 bg-[#121215] p-5 flex flex-col justify-between transition-all duration-300 shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:-translate-y-1 overflow-hidden"
+              data-viewer-comment-card={item.id}
+              className="rounded-xl border border-white/[0.14] hover:border-white/[0.24] bg-[#121215] p-3.5 sm:p-4 flex flex-col justify-between transition-colors duration-200 overflow-hidden"
             >
               {item.screenshotSrc ? (
-                <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#0a0a0c]">
+                <div className="relative w-full aspect-[16/9] rounded-lg overflow-hidden bg-[#0a0a0c]">
                   <Image
                     src={item.screenshotSrc}
                     alt={`YouTube viewer reaction by ${item.handle}`}
                     fill
-                    sizes="(max-width: 768px) 100vw, 380px"
+                    sizes="(max-width: 768px) 100vw, 300px"
                     className="object-contain"
                   />
                 </div>
               ) : (
                 <>
                   <div>
-                    {/* Author Header */}
-                    <div className="flex items-center gap-3 mb-3.5">
+                    {/* Monochrome Author Header */}
+                    <div className="flex items-center gap-2.5 mb-2">
                       <div
-                        style={{ backgroundColor: item.avatarColor }}
-                        className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 shadow-sm"
+                        data-comment-avatar
+                        style={{ backgroundColor: item.avatarShade }}
+                        className="w-6 h-6 rounded-full border border-white/[0.14] flex items-center justify-center text-[10px] font-medium text-[#b4b0a9] shrink-0"
                       >
                         {item.initial}
                       </div>
-                      <div className="flex flex-wrap items-baseline gap-x-2 min-w-0">
-                        <span className="text-xs sm:text-[13px] font-bold text-[#f1f1f1] truncate">
+                      <div className="flex flex-wrap items-baseline gap-x-1.5 min-w-0">
+                        <span
+                          data-comment-handle
+                          className="text-[11px] sm:text-[11.5px] font-medium text-[#b8b4ad] truncate"
+                        >
                           {item.handle}
                         </span>
-                        <span className="text-[11px] text-[#8a8680]">
+                        <span className="text-[10px] text-[#7a7670]">
                           {item.timestamp}
                         </span>
                       </div>
                     </div>
 
-                    {/* Comment Body */}
-                    <p className="text-xs sm:text-[13.5px] text-[#e0deda] leading-relaxed mb-4">
+                    {/* Crisp Light-Grey Comment Text */}
+                    <p
+                      data-comment-body
+                      className="text-[11.5px] sm:text-xs text-[#cac6bf] leading-relaxed"
+                    >
                       {item.comment}
                     </p>
                   </div>
 
-                  {/* Footer Likes & Real Pill */}
-                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] text-[#a5a19b]">
-                      <ThumbsUp className="w-3.5 h-3.5 text-[#8a8680]" />
-                      <span>{item.likes}</span>
-                    </span>
-
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#2a0e10] border border-[#8c2226] text-[10.5px] font-semibold text-[#ff5f5f]">
-                      {item.badgeText}
-                    </span>
+                  {/* Subtle Thumbs-Up Footer (No Badge) */}
+                  <div className="mt-2.5 flex items-center gap-1.5 text-[10.5px] text-[#8e8a83]">
+                    <ThumbsUp className="w-3 h-3 text-[#827e78]" />
+                    <span>{item.likes}</span>
                   </div>
                 </>
               )}
