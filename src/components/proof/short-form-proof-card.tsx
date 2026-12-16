@@ -1,5 +1,12 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ShortFormProofItem } from "@/data/shorts-proof.data";
+import { ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
+import {
+  shortFormShowcaseItems,
+  ShortProofCategory,
+} from "@/data/shorts-proof.data";
 
 export function ShortsLogoMark({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -13,110 +20,237 @@ export function ShortsLogoMark({ className = "w-5 h-5" }: { className?: string }
   );
 }
 
-export function ShortFormProofCard({
-  item,
-  isFocused,
-}: {
-  item: ShortFormProofItem;
-  isFocused: boolean;
-}) {
+const categoryBadgeStyles: Record<ShortProofCategory, string> = {
+  VIRAL: "border-[#00b67a]/35 bg-[#00b67a]/10 text-[#00d08c]",
+  CHANNEL: "border-[#ff2626]/35 bg-[#ff2626]/10 text-[#ff6b6b]",
+  HOOK: "border-white/20 bg-white/[0.06] text-[#f7f4ef]",
+  DISCOVERY: "border-white/15 bg-white/[0.04] text-[#cfcac0]",
+};
+
+/**
+ * Editorial Split Interactive Showcase for Short-Form Proof:
+ * Left stage renders readable 3:2 real YouTube Studio proof with no Lightbox popup;
+ * Right selector steps cleanly across all 18 verified Shorts & channel dashboards.
+ */
+export function ShortFormProofShowcase() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [settledIndex, setSettledIndex] = useState(0);
+  const [incomingLoaded, setIncomingLoaded] = useState(false);
+  const listContainerRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const total = shortFormShowcaseItems.length;
+  const activeItem = shortFormShowcaseItems[activeIndex];
+  const settledItem = shortFormShowcaseItems[settledIndex];
+  const isCrossfading = activeIndex !== settledIndex;
+
+  useEffect(() => {
+    if (!isCrossfading || !incomingLoaded) return;
+    const timer = window.setTimeout(() => {
+      setSettledIndex(activeIndex);
+      setIncomingLoaded(false);
+    }, 430);
+    return () => window.clearTimeout(timer);
+  }, [isCrossfading, incomingLoaded, activeIndex]);
+
+  const selectIndex = (nextIdx: number) => {
+    const normalized = (nextIdx + total) % total;
+    if (normalized === activeIndex) return;
+
+    setIncomingLoaded(normalized === settledIndex);
+    setActiveIndex(normalized);
+
+    const container = listContainerRef.current;
+    const itemEl = itemRefs.current[normalized];
+    if (container && itemEl) {
+      const itemTop = itemEl.offsetTop;
+      const itemBot = itemTop + itemEl.offsetHeight;
+      if (itemTop < container.scrollTop) {
+        container.scrollTo({ top: itemTop - 4, behavior: "smooth" });
+      } else if (itemBot > container.scrollTop + container.clientHeight) {
+        container.scrollTo({
+          top: itemBot - container.clientHeight + 4,
+          behavior: "smooth",
+        });
+      }
+    }
+  };
+
   return (
     <div
-      data-short-proof-card
-      className={`relative aspect-[9/16] w-[245px] min-[390px]:w-[265px] sm:w-full shrink-0 sm:shrink snap-center sm:snap-align-none rounded-2xl overflow-hidden border transition-all duration-300 group/shortcard select-none ${
-        isFocused
-          ? "border-[#ff2626]/55 sm:border-white/[0.09] blur-none opacity-100 shadow-[0_12px_36px_rgba(255,38,38,0.18)] sm:shadow-[0_14px_38px_rgba(0,0,0,0.65)]"
-          : "border-white/[0.09] blur-[1.5px] opacity-75 sm:blur-none sm:opacity-100 shadow-[0_14px_38px_rgba(0,0,0,0.65)]"
-      } hover:border-[#ff2626]/70 hover:-translate-y-1.5 hover:shadow-[0_20px_48px_-10px_rgba(255,38,38,0.26)]`}
+      data-short-proof-showcase
+      className="grid grid-cols-1 lg:grid-cols-[1.58fr_1fr] gap-4 sm:gap-5 items-stretch"
     >
-      {/* Subtle Top Crimson Glow Beam on Active/Hover */}
-      <div
-        className={`absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff2626] to-transparent z-20 transition-opacity duration-300 ${
-          isFocused ? "opacity-90 sm:opacity-0 sm:group-hover/shortcard:opacity-100" : "opacity-0 group-hover/shortcard:opacity-100"
-        }`}
-        aria-hidden="true"
-      />
-
-      <div className="relative h-full w-full flex flex-col justify-between p-3.5 sm:p-4 bg-gradient-to-b from-[#131316] via-[#0c0c0f] to-[#08080a] text-left">
-        {/* Studio Ambient Accent */}
-        <div
-          className="absolute -top-12 left-1/2 -translate-x-1/2 w-40 h-24 bg-[#ff2626]/[0.07] rounded-full blur-2xl pointer-events-none"
-          aria-hidden="true"
-        />
-
-        {/* Top Bar */}
-        <div className="relative z-10 flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5">
-            <ShortsLogoMark className="w-3.5 h-3.5 shrink-0" />
-            <span className="text-[10px] font-semibold text-[#aaa6a0] tracking-wide">
-              {item.timeframe}
+      {/* Left Column: Crisp Landscape YouTube Studio Proof Stage (no click-to-zoom modal) */}
+      <div className="rounded-2xl border border-white/[0.1] bg-[#0f0f0f] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.75)] flex flex-col">
+        {/* Viewer Top Status Bar */}
+        <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/[0.07] bg-[#131316]">
+          <div className="flex items-center gap-2 min-w-0">
+            <ShortsLogoMark className="w-4 h-4 shrink-0" />
+            <span className="text-xs font-semibold text-[#f7f4ef] truncate">
+              YouTube Studio &bull; Shorts Telemetry
+            </span>
+            <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-medium text-[#00d08c]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00d08c]" />
+              Verified
             </span>
           </div>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0d2c22] border border-[#167856] text-[10px] font-semibold text-[#00d08c]">
-            {item.badgeText}
+
+          <span
+            className={`px-2 py-0.5 rounded-full border text-[10px] font-semibold tracking-wider shrink-0 transition-colors duration-300 ${
+              categoryBadgeStyles[activeItem.category]
+            }`}
+          >
+            {activeItem.category}
           </span>
         </div>
 
-        {/* Bold Hero Metric */}
-        <div className="relative z-10">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-white">
-              {item.views}
-            </span>
-            <span className="text-xs font-semibold text-[#aaa6a0]">Views</span>
-          </div>
-          <span className="text-[10.5px] font-medium text-[#00d08c] block mt-0.5">
-            {item.viewsDelta}
-          </span>
-        </div>
+        {/* High-Resolution 3:2 Studio Capture Stage with zero-flash crossfade */}
+        <div className="relative w-full aspect-[3/2] bg-[#0f0f0f] overflow-hidden">
+          <Image
+            key={`base-${settledItem.id}`}
+            src={settledItem.src}
+            alt={settledItem.title}
+            fill
+            sizes="(max-width: 1024px) 100vw, 720px"
+            priority={settledIndex === 0}
+            className={`object-contain transition-all duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              isCrossfading && incomingLoaded
+                ? "opacity-0 scale-[0.99]"
+                : "opacity-100 scale-100"
+            }`}
+          />
 
-        {/* Real YouTube Studio Performance Curve Capture */}
-        <div className="relative z-10 rounded-xl bg-[#3f3f3f] border border-white/[0.1] p-2 shadow-inner">
-          <span className="block text-[9.5px] font-medium text-[#d4d4d8] mb-1 px-0.5">
-            Real Studio Performance Curve
-          </span>
-          <div className="relative w-full aspect-[652/124] overflow-hidden rounded-md">
+          {isCrossfading && (
             <Image
-              src={item.graphImageSrc}
-              alt={item.alt}
+              key={`next-${activeItem.id}`}
+              src={activeItem.src}
+              alt={activeItem.title}
               fill
-              sizes="(max-width: 768px) 230px, 260px"
-              className="object-contain"
+              sizes="(max-width: 1024px) 100vw, 720px"
+              onLoad={() => {
+                window.requestAnimationFrame(() => setIncomingLoaded(true));
+              }}
+              className={`object-contain transition-all duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                incomingLoaded
+                  ? "opacity-100 scale-100"
+                  : "opacity-0 scale-[0.988]"
+              }`}
             />
-          </div>
+          )}
         </div>
 
-        {/* Stayed vs Swiped Progress Bar */}
-        <div className="relative z-10 rounded-xl bg-white/[0.03] border border-white/[0.06] p-2.5">
-          <div className="flex items-center justify-between text-[10.5px] mb-1.5">
-            <span className="text-[#aaa6a0]">Stayed vs Swiped</span>
-            <span className="font-bold text-white">{item.stayedRate}</span>
+        {/* Bottom Scannable Metrics Readout Bar */}
+        <div className="px-4 py-3 border-t border-white/[0.07] bg-[#0c0c0e] flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div
+            key={`pills-${activeItem.id}`}
+            className="flex flex-wrap items-center gap-2 sm:gap-2.5 animate-in fade-in duration-300"
+          >
+            {activeItem.pills.map((pill) => (
+              <div
+                key={pill.label}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[11px]"
+              >
+                <span className="text-[#8a8680]">{pill.label}:</span>
+                <span
+                  className={
+                    pill.highlight === "green"
+                      ? "font-bold text-[#00d08c]"
+                      : "font-semibold text-[#f7f4ef]"
+                  }
+                >
+                  {pill.value}
+                </span>
+              </div>
+            ))}
           </div>
-          <div className="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-[#ff2626] via-[#a855f7] to-[#3ea6ff]"
-              style={{ width: `${item.stayedPercent}%` }}
-            />
-          </div>
-        </div>
 
-        {/* Minimal 4-Row Footer */}
-        <div className="relative z-10 rounded-xl bg-white/[0.025] border border-white/[0.06] p-2.5 space-y-1.5 text-[10.5px]">
-          <div className="flex items-center justify-between">
-            <span className="text-[#8a8680]">{item.trafficLabel}</span>
-            <span className="font-semibold text-[#f7f4ef]">{item.trafficValue}</span>
+          <span className="inline-flex items-center gap-1 text-[10px] text-[#7a7670] ml-auto">
+            <ShieldCheck className="w-3 h-3 text-[#00b67a]" />
+            <span>
+              {String(activeIndex + 1).padStart(2, "0")} / {total}
+            </span>
+          </span>
+        </div>
+      </div>
+
+      {/* Right Column: Interactive Proof Index Selector */}
+      <div className="relative rounded-2xl border border-white/[0.09] bg-[#101012] overflow-hidden shadow-[0_20px_55px_rgba(0,0,0,0.65)] flex flex-col lg:min-h-0">
+        <div className="lg:absolute lg:inset-0 flex flex-col">
+          {/* Header with Step Counter + Prev/Next Controls */}
+          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/[0.07] bg-[#141417] shrink-0">
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ff2626]" />
+              <span className="text-xs font-semibold text-[#f7f4ef] tracking-wide">
+                {String(activeIndex + 1).padStart(2, "0")} / {total} Verified
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => selectIndex(activeIndex - 1)}
+                aria-label="Previous Short-Form proof"
+                className="w-7 h-7 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/25 flex items-center justify-center text-[#cfcac0] hover:text-white transition-colors"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => selectIndex(activeIndex + 1)}
+                aria-label="Next Short-Form proof"
+                className="w-7 h-7 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/25 flex items-center justify-center text-[#cfcac0] hover:text-white transition-colors"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
-          <div className="flex items-center justify-between">
-            <span className="text-[#8a8680]">Subscribers</span>
-            <span className="font-semibold text-[#00d08c]">{item.subscribersGained}</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="text-[#8a8680]">Watch time</span>
-            <span className="font-semibold text-[#f7f4ef]">{item.watchTimeValue}</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="text-[#8a8680]">Likes</span>
-            <span className="font-semibold text-[#f7f4ef]">{item.likesValue}</span>
+
+          {/* Scrollable 18-Proof Playlist */}
+          <div
+            ref={listContainerRef}
+            className="flex-1 overflow-y-auto dark-thin-scrollbar divide-y divide-white/[0.06] max-h-[300px] lg:max-h-none"
+          >
+            {shortFormShowcaseItems.map((item, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={item.id}
+                  ref={(el) => {
+                    itemRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  onClick={() => selectIndex(idx)}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`w-full px-4 py-3 text-left transition-all duration-300 ease-out flex items-center justify-between gap-3 border-l-2 ${
+                    isActive
+                      ? "border-l-[#ff2626] bg-white/[0.055]"
+                      : "border-l-transparent hover:bg-white/[0.03]"
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div
+                      className={`text-[12.5px] sm:text-[13px] font-semibold truncate ${
+                        isActive ? "text-white" : "text-[#e4e0d8]"
+                      }`}
+                    >
+                      {item.title}
+                    </div>
+                    <div className="text-[11px] text-[#8a8680] truncate mt-0.5">
+                      {item.subtitle}
+                    </div>
+                  </div>
+
+                  <span
+                    className={`px-2 py-0.5 rounded-md border text-[9.5px] font-semibold tracking-wider shrink-0 ${
+                      categoryBadgeStyles[item.category]
+                    }`}
+                  >
+                    {item.category}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -73,6 +73,23 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .dark-thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+  .dark-thin-scrollbar::-webkit-scrollbar {
+    width: 5px;
+  }
+  .dark-thin-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .dark-thin-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 9999px;
+  }
+  .dark-thin-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 38, 38, 0.55);
+  }
 }
 
 /* Pause marquee on hover */
