@@ -1,258 +1,216 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
-import {
-  shortFormShowcaseItems,
-  ShortProofCategory,
-} from "@/data/shorts-proof.data";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { SHORT_PROOF_SLIDES } from "@/data/shorts-proof.data";
 
 export function ShortsLogoMark({ className = "w-5 h-5" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
       <path
-        fill="#ff2626"
         d="M17.77 10.32c-.77-.32-1.2-.5-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25z"
+        fill="#FF0033"
       />
-      <path fill="#ffffff" d="M10 14.65v-5.3L15 12l-5 2.65z" />
+      <path d="M10 14.65v-5.3L15 12l-5 2.65z" fill="#FFFFFF" />
     </svg>
   );
 }
 
-const categoryBadgeStyles: Record<ShortProofCategory, string> = {
-  VIRAL: "border-[#00b67a]/35 bg-[#00b67a]/10 text-[#00d08c]",
-  CHANNEL: "border-[#ff2626]/35 bg-[#ff2626]/10 text-[#ff6b6b]",
-  HOOK: "border-white/20 bg-white/[0.06] text-[#f7f4ef]",
-  DISCOVERY: "border-white/15 bg-white/[0.04] text-[#cfcac0]",
-};
+function getCircularOffset(index: number, activeIndex: number, total: number): number {
+  let offset = index - activeIndex;
+  if (offset > total / 2) offset -= total;
+  if (offset < -total / 2) offset += total;
+  return offset;
+}
 
-/**
- * Editorial Split Interactive Showcase for Short-Form Proof:
- * Left stage renders readable 3:2 real YouTube Studio proof with no Lightbox popup;
- * Right selector steps cleanly across all 18 verified Shorts & channel dashboards.
- */
 export function ShortFormProofShowcase() {
+  const total = SHORT_PROOF_SLIDES.length;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [settledIndex, setSettledIndex] = useState(0);
-  const [incomingLoaded, setIncomingLoaded] = useState(false);
-  const listContainerRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const total = shortFormShowcaseItems.length;
-  const activeItem = shortFormShowcaseItems[activeIndex];
-  const settledItem = shortFormShowcaseItems[settledIndex];
-  const isCrossfading = activeIndex !== settledIndex;
+  const [isMobile, setIsMobile] = useState(false);
+  const dragStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    if (!isCrossfading || !incomingLoaded) return;
-    const timer = window.setTimeout(() => {
-      setSettledIndex(activeIndex);
-      setIncomingLoaded(false);
-    }, 430);
-    return () => window.clearTimeout(timer);
-  }, [isCrossfading, incomingLoaded, activeIndex]);
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
-  const selectIndex = (nextIdx: number) => {
-    const normalized = (nextIdx + total) % total;
-    if (normalized === activeIndex) return;
+  const handlePrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  }, [total]);
 
-    setIncomingLoaded(normalized === settledIndex);
-    setActiveIndex(normalized);
+  const handleNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % total);
+  }, [total]);
 
-    const container = listContainerRef.current;
-    const itemEl = itemRefs.current[normalized];
-    if (container && itemEl) {
-      const itemTop = itemEl.offsetTop;
-      const itemBot = itemTop + itemEl.offsetHeight;
-      if (itemTop < container.scrollTop) {
-        container.scrollTo({ top: itemTop - 4, behavior: "smooth" });
-      } else if (itemBot > container.scrollTop + container.clientHeight) {
-        container.scrollTo({
-          top: itemBot - container.clientHeight + 4,
-          behavior: "smooth",
-        });
-      }
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragStartRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStartRef.current) return;
+    const dx = e.clientX - dragStartRef.current.x;
+    const dy = e.clientY - dragStartRef.current.y;
+    dragStartRef.current = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) handleNext();
+      else handlePrev();
     }
   };
 
+  const visibleDotWindow = 5;
+  const dotWindowStart = Math.max(0, Math.min(total - visibleDotWindow, activeIndex - 2));
+  const dotIndices = Array.from(
+    { length: Math.min(visibleDotWindow, total) },
+    (_, idx) => dotWindowStart + idx
+  );
+
   return (
-    <div
-      data-short-proof-showcase
-      className="grid grid-cols-1 lg:grid-cols-[1.58fr_1fr] gap-4 sm:gap-5 items-stretch"
-    >
-      {/* Left Column: Crisp Landscape YouTube Studio Proof Stage (no click-to-zoom modal) */}
-      <div className="rounded-2xl border border-white/[0.1] bg-[#0f0f0f] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.75)] flex flex-col">
-        {/* Viewer Top Status Bar */}
-        <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/[0.07] bg-[#131316]">
-          <div className="flex items-center gap-2 min-w-0">
-            <ShortsLogoMark className="w-4 h-4 shrink-0" />
-            <span className="text-xs font-semibold text-[#f7f4ef] truncate">
-              YouTube Studio &bull; Shorts Telemetry
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-medium text-[#00d08c]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00d08c]" />
-              Verified
-            </span>
-          </div>
+    <div className="relative">
+      {/* Subtle Crimson Backlight Behind Center Coverflow Card */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[560px] h-[260px] sm:h-[380px] rounded-full bg-[#ff2626]/[0.07] blur-[95px]"
+      />
 
-          <span
-            className={`px-2 py-0.5 rounded-full border text-[10px] font-semibold tracking-wider shrink-0 transition-colors duration-300 ${
-              categoryBadgeStyles[activeItem.category]
-            }`}
-          >
-            {activeItem.category}
-          </span>
-        </div>
+      {/* 3D Perspective Coverflow Track */}
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Short-Form Proof Analytics Carousel"
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={() => {
+          dragStartRef.current = null;
+        }}
+        className="relative h-[300px] sm:h-[400px] lg:h-[468px] w-full overflow-hidden touch-pan-y select-none [perspective:1200px]"
+      >
+        {SHORT_PROOF_SLIDES.map((slide, index) => {
+          const offset = getCircularOffset(index, activeIndex, total);
+          if (Math.abs(offset) > 2) return null;
 
-        {/* High-Resolution 3:2 Studio Capture Stage with zero-flash crossfade */}
-        <div className="relative w-full aspect-[3/2] bg-[#0f0f0f] overflow-hidden">
-          <Image
-            key={`base-${settledItem.id}`}
-            src={settledItem.src}
-            alt={settledItem.title}
-            fill
-            sizes="(max-width: 1024px) 100vw, 720px"
-            priority={settledIndex === 0}
-            className={`object-contain transition-all duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              isCrossfading && incomingLoaded
-                ? "opacity-0 scale-[0.99]"
-                : "opacity-100 scale-100"
-            }`}
-          />
+          const isCenter = offset === 0;
+          const isSide = Math.abs(offset) === 1;
 
-          {isCrossfading && (
-            <Image
-              key={`next-${activeItem.id}`}
-              src={activeItem.src}
-              alt={activeItem.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 720px"
-              onLoad={() => {
-                window.requestAnimationFrame(() => setIncomingLoaded(true));
+          let translateX = "0%";
+          let scale = 1;
+          let rotateY = 0;
+          let zIndex = 10;
+
+          if (isCenter) {
+            translateX = "0%";
+            scale = 1;
+            rotateY = 0;
+            zIndex = 30;
+          } else if (isSide) {
+            translateX = isMobile ? `${offset * 92}%` : `${offset * 68}%`;
+            scale = isMobile ? 0.87 : 0.84;
+            rotateY = isMobile ? offset * -6 : offset * -14;
+            zIndex = 20;
+          } else {
+            translateX = isMobile ? `${offset * 115}%` : `${offset * 92}%`;
+            scale = 0.72;
+            rotateY = offset * -18;
+            zIndex = 10;
+          }
+
+          const opacityClass = isCenter
+            ? "opacity-100"
+            : isSide
+              ? "opacity-[0.42] hover:opacity-[0.72]"
+              : "opacity-0";
+
+          return (
+            <div
+              key={slide.id}
+              data-coverflow-card={slide.id}
+              data-coverflow-active={isCenter ? "true" : "false"}
+              aria-hidden={!isCenter}
+              onClick={
+                offset === -1
+                  ? handlePrev
+                  : offset === 1
+                    ? handleNext
+                    : undefined
+              }
+              style={{
+                transform: `translate3d(-50%, -50%, 0) translateX(${translateX}) scale(${scale}) rotateY(${rotateY}deg)`,
+                zIndex,
               }}
-              className={`object-contain transition-all duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                incomingLoaded
-                  ? "opacity-100 scale-100"
-                  : "opacity-0 scale-[0.988]"
+              className={`absolute left-1/2 top-1/2 w-[82vw] max-w-[332px] sm:w-[520px] sm:max-w-none lg:w-[660px] h-[272px] sm:h-[372px] lg:h-[440px] rounded-2xl bg-[#0f0f11] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between p-3 sm:p-4 lg:p-5 border ${opacityClass} ${
+                isCenter
+                  ? "border-[#ff2626]/55 shadow-[0_0_38px_rgba(255,38,38,0.12)]"
+                  : isSide
+                    ? "border-white/[0.08] cursor-pointer hover:border-white/[0.2]"
+                    : "border-white/[0.06] pointer-events-none"
               }`}
-            />
-          )}
-        </div>
-
-        {/* Bottom Scannable Metrics Readout Bar */}
-        <div className="px-4 py-3 border-t border-white/[0.07] bg-[#0c0c0e] flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <div
-            key={`pills-${activeItem.id}`}
-            className="flex flex-wrap items-center gap-2 sm:gap-2.5 animate-in fade-in duration-300"
-          >
-            {activeItem.pills.map((pill) => (
-              <div
-                key={pill.label}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[11px]"
-              >
-                <span className="text-[#8a8680]">{pill.label}:</span>
-                <span
-                  className={
-                    pill.highlight === "green"
-                      ? "font-bold text-[#00d08c]"
-                      : "font-semibold text-[#f7f4ef]"
-                  }
-                >
-                  {pill.value}
-                </span>
+            >
+              {/* Raw Un-edited Studio Screenshot Container */}
+              <div className="relative flex-1 min-h-0 w-full rounded-xl bg-[#0f0f0f] overflow-hidden flex items-center justify-center">
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  width={slide.width}
+                  height={slide.height}
+                  unoptimized
+                  priority={isCenter || isSide}
+                  draggable={false}
+                  className="max-w-full max-h-full w-auto h-auto object-contain select-none pointer-events-none"
+                />
               </div>
-            ))}
-          </div>
 
-          <span className="inline-flex items-center gap-1 text-[10px] text-[#7a7670] ml-auto">
-            <ShieldCheck className="w-3 h-3 text-[#00b67a]" />
-            <span>
-              {String(activeIndex + 1).padStart(2, "0")} / {total}
-            </span>
-          </span>
-        </div>
+              {/* Clean 2-Word Muted Grey Mid-Bottom Label */}
+              <p className="mt-2.5 sm:mt-3 text-center text-[11px] sm:text-xs font-medium tracking-[0.04em] text-[#7e7a74] leading-none">
+                {slide.label}
+              </p>
+            </div>
+          );
+        })}
       </div>
 
-      {/* Right Column: Interactive Proof Index Selector */}
-      <div className="relative rounded-2xl border border-white/[0.09] bg-[#101012] overflow-hidden shadow-[0_20px_55px_rgba(0,0,0,0.65)] flex flex-col lg:min-h-0">
-        <div className="lg:absolute lg:inset-0 flex flex-col">
-          {/* Header with Step Counter + Prev/Next Controls */}
-          <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/[0.07] bg-[#141417] shrink-0">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff2626]" />
-              <span className="text-xs font-semibold text-[#f7f4ef] tracking-wide">
-                {String(activeIndex + 1).padStart(2, "0")} / {total} Verified
-              </span>
-            </div>
+      {/* Bottom Controls: <  [Active Pill + Dots]  > */}
+      <div className="mt-5 sm:mt-6 flex items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="Previous short-form proof"
+          className="w-9 h-9 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/[0.22] text-[#b4afa8] hover:text-white flex items-center justify-center transition-all cursor-pointer"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
 
-            <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2" role="tablist" aria-label="Slide position">
+          {dotIndices.map((dotIdx) => {
+            const isActiveDot = dotIdx === activeIndex;
+            return (
               <button
+                key={dotIdx}
                 type="button"
-                onClick={() => selectIndex(activeIndex - 1)}
-                aria-label="Previous Short-Form proof"
-                className="w-7 h-7 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/25 flex items-center justify-center text-[#cfcac0] hover:text-white transition-colors"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => selectIndex(activeIndex + 1)}
-                aria-label="Next Short-Form proof"
-                className="w-7 h-7 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/25 flex items-center justify-center text-[#cfcac0] hover:text-white transition-colors"
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Scrollable 18-Proof Playlist */}
-          <div
-            ref={listContainerRef}
-            className="flex-1 overflow-y-auto dark-thin-scrollbar divide-y divide-white/[0.06] max-h-[300px] lg:max-h-none"
-          >
-            {shortFormShowcaseItems.map((item, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  ref={(el) => {
-                    itemRefs.current[idx] = el;
-                  }}
-                  type="button"
-                  onClick={() => selectIndex(idx)}
-                  aria-current={isActive ? "true" : undefined}
-                  className={`w-full px-4 py-3 text-left transition-all duration-300 ease-out flex items-center justify-between gap-3 border-l-2 ${
-                    isActive
-                      ? "border-l-[#ff2626] bg-white/[0.055]"
-                      : "border-l-transparent hover:bg-white/[0.03]"
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div
-                      className={`text-[12.5px] sm:text-[13px] font-semibold truncate ${
-                        isActive ? "text-white" : "text-[#e4e0d8]"
-                      }`}
-                    >
-                      {item.title}
-                    </div>
-                    <div className="text-[11px] text-[#8a8680] truncate mt-0.5">
-                      {item.subtitle}
-                    </div>
-                  </div>
-
-                  <span
-                    className={`px-2 py-0.5 rounded-md border text-[9.5px] font-semibold tracking-wider shrink-0 ${
-                      categoryBadgeStyles[item.category]
-                    }`}
-                  >
-                    {item.category}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                role="tab"
+                aria-selected={isActiveDot}
+                aria-label={`View slide ${dotIdx + 1}`}
+                onClick={() => setActiveIndex(dotIdx)}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  isActiveDot
+                    ? "w-7 bg-[#ff2626]"
+                    : "w-1.5 bg-white/25 hover:bg-white/45"
+                }`}
+              />
+            );
+          })}
         </div>
+
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Next short-form proof"
+          className="w-9 h-9 rounded-full border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/[0.22] text-[#b4afa8] hover:text-white flex items-center justify-center transition-all cursor-pointer"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
       </div>
     </div>
   );
