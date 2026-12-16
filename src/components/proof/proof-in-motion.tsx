@@ -207,19 +207,16 @@ export function ProofInMotion() {
       </div>
 
       {/* ================================================================ */}
-      {/* PART 2: SHORT-FORM PROOF (Editorial Split Interactive Showcase)  */}
+      {/* PART 2: SHORT-FORM PROOF (3D Coverflow Raw Studio Stage)         */}
       {/* ================================================================ */}
-      <div className="max-w-6xl mx-auto px-6 sm:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
         <div className="text-center mb-6 sm:mb-8">
           <div className="flex items-center justify-center gap-2.5">
             <ShortsLogoMark className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-            <h3 className="text-base sm:text-lg md:text-xl font-bold tracking-tight text-[#f7f4ef]">
+            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#f7f4ef]">
               Short-Form Proof
             </h3>
           </div>
-          <p className="text-xs sm:text-sm text-[#9c9890] mt-1.5">
-            Select any verified Short or channel milestone to inspect full analytics
-          </p>
         </div>
 
         <ShortFormProofShowcase />
