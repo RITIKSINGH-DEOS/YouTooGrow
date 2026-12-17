@@ -57,7 +57,7 @@ export function ProofCard({ item }: ProofCardProps) {
       <div>
         <span className="text-xs text-[#aaa6a0] block mb-0.5">{item.metricLabel}</span>
         <div className="flex items-baseline gap-2">
-          <span className="text-2xl font-black text-[#f7f4ef] tracking-tight">
+          <span className="text-2xl font-semibold text-[#f7f4ef] tracking-tight">
             {item.metricValue}
           </span>
           <span className="text-xs text-[#00b67a] font-medium">Outlier Performance</span>

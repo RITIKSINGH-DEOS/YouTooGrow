@@ -22,7 +22,7 @@ const businessLogos: LogoItem[] = [
     id: "premiere",
     name: "Premiere Pro",
     renderIcon: () => (
-      <div className="w-7 h-7 rounded-md border border-white/30 bg-white/[0.08] text-white font-extrabold text-xs flex items-center justify-center shrink-0 tracking-tighter shadow-sm">
+      <div className="w-7 h-7 rounded-md border border-white/30 bg-white/[0.08] text-white font-semibold text-xs flex items-center justify-center shrink-0 tracking-tighter shadow-sm">
         Pr
       </div>
     ),
@@ -43,7 +43,7 @@ const businessLogos: LogoItem[] = [
     id: "aftereffects",
     name: "After Effects",
     renderIcon: () => (
-      <div className="w-7 h-7 rounded-md border border-white/30 bg-white/[0.08] text-white font-extrabold text-xs flex items-center justify-center shrink-0 tracking-tighter shadow-sm">
+      <div className="w-7 h-7 rounded-md border border-white/30 bg-white/[0.08] text-white font-semibold text-xs flex items-center justify-center shrink-0 tracking-tighter shadow-sm">
         Ae
       </div>
     ),
@@ -88,7 +88,7 @@ const businessLogos: LogoItem[] = [
     id: "photoshop",
     name: "Photoshop",
     renderIcon: () => (
-      <div className="w-7 h-7 rounded-md border border-white/30 bg-white/[0.08] text-white font-extrabold text-xs flex items-center justify-center shrink-0 tracking-tighter shadow-sm">
+      <div className="w-7 h-7 rounded-md border border-white/30 bg-white/[0.08] text-white font-semibold text-xs flex items-center justify-center shrink-0 tracking-tighter shadow-sm">
         Ps
       </div>
     ),
@@ -139,7 +139,7 @@ export function PlatformLogos() {
               className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-transparent hover:border-white/[0.08] hover:bg-white/[0.03] text-white/75 hover:text-white transition-all duration-300 shrink-0 cursor-default"
             >
               {logo.renderIcon()}
-              <span className="text-sm sm:text-base font-bold tracking-tight text-[#f7f4ef]/85">
+              <span className="text-sm sm:text-base font-semibold tracking-tight text-[#f7f4ef]/85">
                 {logo.name}
               </span>
             </div>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ArrowOutwardIcon } from "@/components/ui/arrow-outward-icon";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -31,10 +32,10 @@ export function Navbar() {
           className="flex items-center gap-2 group tracking-tight"
           aria-label="YouTooGrow Home"
         >
-          <span className="text-xl sm:text-2xl font-display font-extrabold text-[#f7f4ef] tracking-tight">
-            YouToo<span className="text-[#ff2626]">Grow</span>
+          <span className="text-xl sm:text-2xl font-display font-semibold text-[#f7f4ef] tracking-tight">
+            YouToo<span className="font-sans font-semibold text-[#ff2626]">Grow</span>
           </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#ff2626] group-hover:scale-150 transition-transform duration-200"></span>
+          <ArrowOutwardIcon className="w-4 h-4 text-[#ff2626] shrink-0 drop-shadow-[0_0_8px_rgba(255,38,38,0.55)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
         </Link>
 
         {/* Primary Action CTA (High-Conversion, Distraction-Free) */}

@@ -64,10 +64,10 @@ export function ProcessSection() {
           <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#ff2626] block mb-2">
             The Process
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#f7f4ef] tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#f7f4ef] tracking-tight leading-tight">
             You record. <span className="font-serif italic font-normal text-[#ff2626]">We handle everything else.</span>
           </h2>
-          <div className="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#ff2626]/30 bg-[#ff2626]/10 text-[#f7f4ef] text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-[0_0_20px_rgba(255,38,38,0.18)]">
+          <div className="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#ff2626]/30 bg-[#ff2626]/10 text-[#f7f4ef] text-[11px] sm:text-xs font-semibold uppercase tracking-wider shadow-[0_0_20px_rgba(255,38,38,0.18)]">
             <Youtube className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#ff2626] shrink-0" />
             <span>YouTube Growth Process</span>
           </div>
@@ -115,12 +115,12 @@ export function ProcessSection() {
                     </div>
 
                     {/* Stage Micro-Badge */}
-                    <span className="inline-block px-2 py-0.5 rounded bg-[#ff2626]/[0.08] border border-[#ff2626]/20 text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.2em] text-[#ff4d4d] mb-2">
+                    <span className="inline-block px-2 py-0.5 rounded bg-[#ff2626]/[0.08] border border-[#ff2626]/20 text-[9px] sm:text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#ff4d4d] mb-2">
                       {item.stageBadge}
                     </span>
 
                     {/* Step Title with Harmonized Min-Height on Desktop */}
-                    <h3 className="text-sm sm:text-lg font-bold text-[#f7f4ef] group-hover:text-white transition-colors mb-1.5 sm:mb-2.5 tracking-tight leading-snug min-h-0 sm:min-h-[48px] flex items-start">
+                    <h3 className="text-sm sm:text-lg font-semibold text-[#f7f4ef] group-hover:text-white transition-colors mb-1.5 sm:mb-2.5 tracking-tight leading-snug min-h-0 sm:min-h-[48px] flex items-start">
                       {item.title}
                     </h3>
 

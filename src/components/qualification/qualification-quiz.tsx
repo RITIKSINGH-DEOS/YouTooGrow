@@ -471,7 +471,7 @@ export function QualificationQuiz() {
             Priority Qualification
           </span>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#f7f4ef] tracking-tight mb-2 sm:mb-3">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#f7f4ef] tracking-tight mb-2 sm:mb-3">
             Book Your{" "}
             <span className="font-serif italic font-normal text-[#ff2626]">
               Strategy Call
@@ -504,7 +504,7 @@ export function QualificationQuiz() {
               {/* Top Brand & Step Header Row */}
               <div className="flex items-start justify-between gap-4 mb-7 sm:mb-8">
                 <div>
-                  <span className="block text-xs sm:text-sm font-extrabold tracking-[0.14em] uppercase text-[#f7f4ef]">
+                  <span className="block text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase text-[#f7f4ef]">
                     YOUTOOGROW
                   </span>
                   <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ff3b3b] mt-1">
@@ -521,10 +521,10 @@ export function QualificationQuiz() {
                 <div className="space-y-6 animate-in fade-in duration-300">
                   <div>
                     <div className="flex items-start gap-3 mb-2">
-                      <span className="w-6 h-6 rounded-md bg-[#ff2626] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-1 shadow-sm shadow-[#ff2626]/30">
+                      <span className="w-6 h-6 rounded-md bg-[#ff2626] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-1 shadow-sm shadow-[#ff2626]/30">
                         1
                       </span>
-                      <h3 className="text-xl sm:text-2xl md:text-[28px] font-extrabold text-[#f7f4ef] tracking-tight leading-snug">
+                      <h3 className="text-xl sm:text-2xl md:text-[28px] font-semibold text-[#f7f4ef] tracking-tight leading-snug">
                         What would you like us to help you with?
                         <span className="text-[#ff2626] ml-1">*</span>
                       </h3>
@@ -550,7 +550,7 @@ export function QualificationQuiz() {
                         >
                           <div className="flex items-center gap-3.5 sm:gap-4">
                             <span
-                              className={`w-7 h-7 rounded-lg border text-xs font-mono font-bold flex items-center justify-center shrink-0 transition-colors ${
+                              className={`w-7 h-7 rounded-lg border text-xs font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${
                                 isSelected
                                   ? "border-[#ff2626] bg-[#ff2626] text-white"
                                   : "border-white/10 bg-white/[0.04] text-[#8e8a84] group-hover:border-white/30 group-hover:text-white"
@@ -559,7 +559,7 @@ export function QualificationQuiz() {
                               {opt.id}
                             </span>
                             <div>
-                              <span className="text-sm sm:text-base font-bold block leading-tight">
+                              <span className="text-sm sm:text-base font-semibold block leading-tight">
                                 {opt.label}
                               </span>
                               {opt.sublabel && (
@@ -595,7 +595,7 @@ export function QualificationQuiz() {
                         type="button"
                         disabled={!serviceType}
                         onClick={handleNext}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-b from-[#ff3333] via-[#ff2626] to-[#d90808] hover:brightness-110 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_6px_20px_rgba(255,38,38,0.3)]"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-gradient-to-b from-[#ff3333] via-[#ff2626] to-[#d90808] hover:brightness-110 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_6px_20px_rgba(255,38,38,0.3)]"
                       >
                         <span>NEXT</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -610,10 +610,10 @@ export function QualificationQuiz() {
                 <div className="space-y-6 animate-in fade-in duration-300">
                   <div>
                     <div className="flex items-start gap-3 mb-2">
-                      <span className="w-6 h-6 rounded-md bg-[#ff2626] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-1 shadow-sm shadow-[#ff2626]/30">
+                      <span className="w-6 h-6 rounded-md bg-[#ff2626] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-1 shadow-sm shadow-[#ff2626]/30">
                         {activeQuestion.id}
                       </span>
-                      <h3 className="text-xl sm:text-2xl md:text-[26px] font-extrabold text-[#f7f4ef] tracking-tight leading-snug">
+                      <h3 className="text-xl sm:text-2xl md:text-[26px] font-semibold text-[#f7f4ef] tracking-tight leading-snug">
                         {activeQuestion.question}
                         {activeQuestion.required && <span className="text-[#ff2626] ml-1">*</span>}
                       </h3>
@@ -649,7 +649,7 @@ export function QualificationQuiz() {
                             >
                               <div className="flex items-center gap-3.5">
                                 <span
-                                  className={`w-7 h-7 rounded-lg border text-xs font-mono font-bold flex items-center justify-center shrink-0 transition-colors ${
+                                  className={`w-7 h-7 rounded-lg border text-xs font-mono font-semibold flex items-center justify-center shrink-0 transition-colors ${
                                     isSelected
                                       ? "border-[#ff2626] bg-[#ff2626] text-white"
                                       : "border-white/10 bg-white/[0.04] text-[#8e8a84] group-hover:border-white/30 group-hover:text-white"
@@ -797,7 +797,7 @@ export function QualificationQuiz() {
                         type="button"
                         disabled={!canProceedQuestion || isSubmitting}
                         onClick={handleNext}
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-b from-[#ff3333] via-[#ff2626] to-[#d90808] hover:brightness-110 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_6px_20px_rgba(255,38,38,0.3)]"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-gradient-to-b from-[#ff3333] via-[#ff2626] to-[#d90808] hover:brightness-110 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_6px_20px_rgba(255,38,38,0.3)]"
                       >
                         {isSubmitting ? (
                           <>

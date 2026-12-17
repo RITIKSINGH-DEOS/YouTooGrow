@@ -27,7 +27,7 @@ export function AgencyIntro({ videoSrc }: AgencyIntroProps) {
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#ff2626] block mb-1">
             Operations Walk-Through
           </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#f7f4ef] tracking-tight mb-2">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-[#f7f4ef] tracking-tight mb-2">
             Meet the Team Behind Your Growth
           </h2>
           <p className="text-xs sm:text-sm text-[#aaa6a0]">
@@ -61,7 +61,7 @@ export function AgencyIntro({ videoSrc }: AgencyIntroProps) {
                 >
                   <Play className="w-6 h-6 fill-current ml-0.5" />
                 </button>
-                <h3 className="text-lg font-bold text-[#f7f4ef] tracking-tight">
+                <h3 className="text-lg font-semibold text-[#f7f4ef] tracking-tight">
                   The YouTooGrow Framework
                 </h3>
                 <p className="text-xs text-[#aaa6a0] max-w-xs mx-auto">
@@ -92,7 +92,7 @@ export function AgencyIntro({ videoSrc }: AgencyIntroProps) {
               <div className="w-9 h-9 rounded-full bg-[#ff2626]/10 border border-[#ff2626]/20 flex items-center justify-center text-[#ff2626]">
                 <Sparkles className="w-4 h-4" />
               </div>
-              <h4 className="text-lg font-bold text-[#f7f4ef]">Founder Introduction</h4>
+              <h4 className="text-lg font-semibold text-[#f7f4ef]">Founder Introduction</h4>
               <p className="text-xs text-[#aaa6a0] leading-relaxed">
                 Our official video walk-through is currently rendering. In the meantime, you can book a direct strategy
                 call with our team to audit your channel.

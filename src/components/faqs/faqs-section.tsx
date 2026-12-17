@@ -18,7 +18,7 @@ function renderAnswerWithCta(answer: string, ctaLabel?: string, ctaHref?: string
       {before}
       <Link
         href={ctaHref}
-        className="font-bold text-[#f7f4ef] hover:text-[#ff4d4d] underline decoration-[#ff2626]/60 underline-offset-4 transition-colors"
+        className="font-semibold text-[#f7f4ef] hover:text-[#ff4d4d] underline decoration-[#ff2626]/60 underline-offset-4 transition-colors"
       >
         {ctaLabel}
       </Link>
@@ -55,7 +55,7 @@ export function FaqsSection() {
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#f7f4ef] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-[#f7f4ef] tracking-tight">
             Frequently Asked{" "}
             <span className="font-serif italic font-normal text-[#ff2626]">
               Questions.
@@ -90,7 +90,7 @@ export function FaqsSection() {
                 >
                   <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0">
                     <span
-                      className={`text-[11px] sm:text-xs font-mono font-bold tracking-wider pt-0.5 sm:pt-0 shrink-0 transition-colors duration-200 ${
+                      className={`text-[11px] sm:text-xs font-mono font-semibold tracking-wider pt-0.5 sm:pt-0 shrink-0 transition-colors duration-200 ${
                         isOpen ? "text-[#ff4d4d]" : "text-[#6f6b67]"
                       }`}
                     >

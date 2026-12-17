@@ -13,7 +13,7 @@ export function BookingCTA() {
 
       <div className="max-w-4xl mx-auto px-6 relative z-10">
         {/* Master Headline - Matching Site's Signature Font */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#f7f4ef] tracking-tight leading-[1.15] mb-4 sm:mb-5">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#f7f4ef] tracking-tight leading-[1.15] mb-4 sm:mb-5">
           Ready to become the #1 name in your{" "}
           <span className="font-serif italic font-normal text-[#ff2626]">
             industry?
@@ -29,7 +29,7 @@ export function BookingCTA() {
         <div className="flex justify-center">
           <Link
             href="mailto:contact@youtoogrow.com?subject=Strategy%20Call%20Application%20-%20YouTooGrow"
-            className="w-full max-w-[280px] sm:max-w-[340px] py-3.5 sm:py-4 px-8 rounded-lg bg-[#ff2626] hover:bg-[#d90808] text-white font-extrabold uppercase tracking-widest text-sm sm:text-base text-center transition-all duration-300 shadow-[0_0_35px_rgba(255,38,38,0.45)] hover:shadow-[0_0_55px_rgba(255,38,38,0.7)] hover:scale-[1.02] block"
+            className="w-full max-w-[280px] sm:max-w-[340px] py-3.5 sm:py-4 px-8 rounded-lg bg-[#ff2626] hover:bg-[#d90808] text-white font-semibold uppercase tracking-widest text-sm sm:text-base text-center transition-all duration-300 shadow-[0_0_35px_rgba(255,38,38,0.45)] hover:shadow-[0_0_55px_rgba(255,38,38,0.7)] hover:scale-[1.02] block"
           >
             BOOK A CALL
           </Link>
