@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ShieldCheck, X, ZoomIn } from "lucide-react";
 import { ShortFormProofShowcase, ShortsLogoMark } from "./short-form-proof-card";
+import { ArrowOutwardIcon } from "@/components/ui/arrow-outward-icon";
 
 interface ProofImage {
   id: string;
@@ -147,14 +148,14 @@ export function ProofInMotion() {
       {/* Master Section Header - Millions of Views Focal Centerpiece */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-6 sm:mb-8 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] mb-2.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#ff2626] shadow-[0_0_6px_#ff2626]" />
+          <ArrowOutwardIcon className="w-3 h-3 text-[#ff2626] shrink-0 drop-shadow-[0_0_6px_rgba(255,38,38,0.6)]" />
           <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#cfcac0]">
             Proof in <span className="text-[#ff2626]">Motion</span>
           </span>
         </div>
 
         <h2 className="tracking-tight">
-          <span className="block leading-[1.08] text-3xl sm:text-4xl md:text-5xl font-extrabold">
+          <span className="block leading-[1.08] text-3xl sm:text-4xl md:text-5xl font-semibold">
             <span className="bg-gradient-to-b from-[#ff5c5c] via-[#ff2626] to-[#c90808] bg-clip-text text-transparent drop-shadow-[0_0_26px_rgba(255,38,38,0.35)]">
               Millions of
             </span>{" "}
@@ -178,7 +179,7 @@ export function ProofInMotion() {
         <div className="text-center px-4 mb-5 sm:mb-6">
           <div className="flex items-center justify-center gap-2.5">
             <YouTubePlayMark className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-            <h3 className="text-base sm:text-lg md:text-xl font-bold tracking-tight text-[#f7f4ef]">
+            <h3 className="text-base sm:text-lg md:text-xl font-semibold tracking-tight text-[#f7f4ef]">
               Long-Form Proof
             </h3>
           </div>
@@ -213,7 +214,7 @@ export function ProofInMotion() {
         <div className="text-center mb-6 sm:mb-8">
           <div className="flex items-center justify-center gap-2.5">
             <ShortsLogoMark className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#f7f4ef]">
+            <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#f7f4ef]">
               Short-Form Proof
             </h3>
           </div>

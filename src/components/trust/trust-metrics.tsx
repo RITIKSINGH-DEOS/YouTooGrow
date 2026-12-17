@@ -26,7 +26,7 @@ export function TrustMetrics() {
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-[#f7f4ef] leading-tight">
+                    <h4 className="text-xs font-semibold text-[#f7f4ef] leading-tight">
                       {pillar.label}
                     </h4>
                     <span className="text-[10px] text-[#6f6b67] block">

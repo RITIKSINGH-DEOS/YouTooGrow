@@ -54,7 +54,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
         <div className="w-8 h-8 rounded-lg bg-[#ff2626]/10 border border-[#ff2626]/20 flex items-center justify-center text-[#ff2626] group-hover:bg-[#ff2626] group-hover:text-white transition-all shrink-0">
           <IconComponent className="w-4 h-4" />
         </div>
-        <h4 className="text-sm font-bold text-[#f7f4ef] tracking-tight group-hover:text-white transition-colors">
+        <h4 className="text-sm font-semibold text-[#f7f4ef] tracking-tight group-hover:text-white transition-colors">
           {service.title}
         </h4>
       </div>

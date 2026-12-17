@@ -12,7 +12,7 @@ export function ServicesSection() {
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#ff2626] block mb-1">
             End-to-End Capabilities
           </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#f7f4ef] tracking-tight mb-3">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-[#f7f4ef] tracking-tight mb-3">
             Specialized Systems Built For{" "}
             <span className="font-serif italic font-normal text-[#ff2626]">
               YouTube Dominance
@@ -28,7 +28,7 @@ export function ServicesSection() {
           <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold bg-[#ff2626] text-white shadow-md shadow-[#ff2626]/20">
             <Youtube className="w-3.5 h-3.5" />
             <span>YouTube Growth</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full font-bold bg-black/30 text-white">
+            <span className="text-[10px] px-1.5 py-0.2 rounded-full font-semibold bg-black/30 text-white">
               {youtubeServices.length}
             </span>
           </div>

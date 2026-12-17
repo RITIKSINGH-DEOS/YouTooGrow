@@ -7,6 +7,7 @@ import {
   Video,
   TrendingUp,
 } from "lucide-react";
+import { ArrowOutwardIcon } from "@/components/ui/arrow-outward-icon";
 
 const convergencePillars = {
   left: {
@@ -130,13 +131,13 @@ export function GrowthConvergence() {
         {/* ============================================================== */}
         <div className="text-center max-w-2xl mx-auto mb-8 md:mb-10 relative z-20">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] mb-3.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ff2626] shadow-[0_0_6px_#ff2626]" />
+            <ArrowOutwardIcon className="w-3 h-3 text-[#ff2626] shrink-0 drop-shadow-[0_0_6px_rgba(255,38,38,0.6)]" />
             <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#cfcac0]">
               Two Pillars. One Peak.
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1] text-[#f7f4ef] mb-3.5 sm:mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1] text-[#f7f4ef] mb-3.5 sm:mb-4">
             Strategy + Creation =
             <span className="block font-serif italic font-normal pr-1 bg-gradient-to-b from-[#ff5c5c] via-[#ff2626] to-[#d90808] bg-clip-text text-transparent mt-0.5">
               Maximum Growth
@@ -175,10 +176,10 @@ export function GrowthConvergence() {
 
               {/* Text: BOOK A CALL */}
               <div className="flex flex-col items-center justify-center text-center leading-[1.15] select-none z-10">
-                <span className="text-[11px] sm:text-xs font-black tracking-widest text-white uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                <span className="text-[11px] sm:text-xs font-semibold tracking-widest text-white uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
                   BOOK
                 </span>
-                <span className="text-[11px] sm:text-xs font-black tracking-widest text-white uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                <span className="text-[11px] sm:text-xs font-semibold tracking-widest text-white uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
                   A CALL
                 </span>
               </div>
@@ -411,7 +412,7 @@ export function GrowthConvergence() {
                 y="14.5"
                 fill="#ffffff"
                 fontSize="9"
-                fontWeight="700"
+                fontWeight="600"
                 letterSpacing="0.08em"
               >
                 RESEARCH
@@ -442,7 +443,7 @@ export function GrowthConvergence() {
                 y="14.5"
                 fill="#ffffff"
                 fontSize="9"
-                fontWeight="700"
+                fontWeight="600"
                 letterSpacing="0.07em"
               >
                 TITLE &amp; THUMBNAILS
@@ -473,7 +474,7 @@ export function GrowthConvergence() {
                 y="14.5"
                 fill="#ffffff"
                 fontSize="9"
-                fontWeight="700"
+                fontWeight="600"
                 letterSpacing="0.08em"
               >
                 SCRIPTING
@@ -504,7 +505,7 @@ export function GrowthConvergence() {
                 y="14.5"
                 fill="#ffffff"
                 fontSize="9"
-                fontWeight="700"
+                fontWeight="600"
                 letterSpacing="0.08em"
               >
                 PUBLISH
@@ -535,7 +536,7 @@ export function GrowthConvergence() {
                 y="14.5"
                 fill="#ffffff"
                 fontSize="9"
-                fontWeight="700"
+                fontWeight="600"
                 letterSpacing="0.08em"
               >
                 EDIT
@@ -566,7 +567,7 @@ export function GrowthConvergence() {
                 y="14.5"
                 fill="#ffffff"
                 fontSize="9"
-                fontWeight="700"
+                fontWeight="600"
                 letterSpacing="0.08em"
               >
                 SHOOT
@@ -593,7 +594,7 @@ export function GrowthConvergence() {
                   <Compass className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white tracking-tight leading-snug">
+                  <h3 className="text-lg font-semibold text-white tracking-tight leading-snug">
                     {convergencePillars.left.title}
                   </h3>
                   <p className="text-[10px] tracking-[0.18em] uppercase font-semibold text-[#ff4d4d] font-mono">
@@ -627,7 +628,7 @@ export function GrowthConvergence() {
                   <Video className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white tracking-tight leading-snug">
+                  <h3 className="text-lg font-semibold text-white tracking-tight leading-snug">
                     {convergencePillars.right.title}
                   </h3>
                   <p className="text-[10px] tracking-[0.18em] uppercase font-semibold text-[#ff667f] font-mono">
@@ -662,10 +663,10 @@ export function GrowthConvergence() {
               >
                 <div className="absolute inset-1.5 rounded-full border border-white/20 pointer-events-none" />
                 <div className="flex flex-col items-center justify-center text-center leading-[1.15] select-none">
-                  <span className="text-[11px] font-black tracking-widest text-white uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                  <span className="text-[11px] font-semibold tracking-widest text-white uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
                     BOOK
                   </span>
-                  <span className="text-[11px] font-black tracking-widest text-white uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                  <span className="text-[11px] font-semibold tracking-widest text-white uppercase drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
                     A CALL
                   </span>
                 </div>
@@ -790,7 +791,7 @@ export function GrowthConvergence() {
               >
                 <rect x="0" y="0" width="68" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,38,38,0.45)" strokeWidth="1" />
                 <circle cx="9" cy="10" r="2.5" fill="#ff2626" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">RESEARCH</text>
+                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="600">RESEARCH</text>
               </g>
 
               <g
@@ -799,7 +800,7 @@ export function GrowthConvergence() {
               >
                 <rect x="0" y="0" width="110" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,38,38,0.45)" strokeWidth="1" />
                 <circle cx="8" cy="10" r="2.5" fill="#ff2626" />
-                <text x="15" y="13" fill="#ffffff" fontSize="7.4" fontWeight="700">TITLE &amp; THUMBNAILS</text>
+                <text x="15" y="13" fill="#ffffff" fontSize="7.4" fontWeight="600">TITLE &amp; THUMBNAILS</text>
               </g>
 
               <g
@@ -808,7 +809,7 @@ export function GrowthConvergence() {
               >
                 <rect x="0" y="0" width="74" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,38,38,0.5)" strokeWidth="1" />
                 <circle cx="9" cy="10" r="2.5" fill="#ff2626" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">SCRIPTING</text>
+                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="600">SCRIPTING</text>
               </g>
 
               {/* Mobile Badges - Right (Top -> Bottom: Shoot, Edit, Publish) */}
@@ -818,7 +819,7 @@ export function GrowthConvergence() {
               >
                 <rect x="0" y="0" width="64" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,51,85,0.45)" strokeWidth="1" />
                 <circle cx="9" cy="10" r="2.5" fill="#ff3355" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">PUBLISH</text>
+                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="600">PUBLISH</text>
               </g>
 
               <g
@@ -827,7 +828,7 @@ export function GrowthConvergence() {
               >
                 <rect x="0" y="0" width="48" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,51,85,0.45)" strokeWidth="1" />
                 <circle cx="9" cy="10" r="2.5" fill="#ff3355" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">EDIT</text>
+                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="600">EDIT</text>
               </g>
 
               <g
@@ -836,7 +837,7 @@ export function GrowthConvergence() {
               >
                 <rect x="0" y="0" width="54" height="20" rx="10" fill="#0b0b10" stroke="rgba(255,51,85,0.5)" strokeWidth="1" />
                 <circle cx="9" cy="10" r="2.5" fill="#ff3355" />
-                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="700">SHOOT</text>
+                <text x="17" y="13.5" fill="#ffffff" fontSize="8" fontWeight="600">SHOOT</text>
               </g>
             </svg>
           </div>
@@ -850,7 +851,7 @@ export function GrowthConvergence() {
                   <Compass className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">{convergencePillars.left.title}</h3>
+                  <h3 className="text-base font-semibold text-white">{convergencePillars.left.title}</h3>
                   <p className="text-[10px] tracking-wider uppercase font-semibold text-[#ff4d4d] font-mono">
                     {convergencePillars.left.subtitle}
                   </p>
@@ -868,7 +869,7 @@ export function GrowthConvergence() {
                   <Video className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">{convergencePillars.right.title}</h3>
+                  <h3 className="text-base font-semibold text-white">{convergencePillars.right.title}</h3>
                   <p className="text-[10px] tracking-wider uppercase font-semibold text-[#ff667f] font-mono">
                     {convergencePillars.right.subtitle}
                   </p>

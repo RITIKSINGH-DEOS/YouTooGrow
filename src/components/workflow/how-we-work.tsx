@@ -9,7 +9,7 @@ export function HowWeWork() {
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#ff2626] block mb-1">
             The Growth Framework
           </span>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#f7f4ef] tracking-tight mb-3">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-[#f7f4ef] tracking-tight mb-3">
             How We Work:{" "}
             <span className="font-serif italic font-normal text-[#ff2626]">
               Research to Compounding Scale
@@ -29,15 +29,15 @@ export function HowWeWork() {
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-2xl font-black font-serif italic text-white/20 group-hover:text-[#ff2626] transition-colors">
+                  <span className="text-2xl font-semibold font-serif italic text-white/20 group-hover:text-[#ff2626] transition-colors">
                     {step.stepNumber}
                   </span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[#f7f4ef]">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[#f7f4ef]">
                     {step.phase}
                   </span>
                 </div>
 
-                <h3 className="text-sm font-bold text-[#f7f4ef] tracking-tight mb-2">
+                <h3 className="text-sm font-semibold text-[#f7f4ef] tracking-tight mb-2">
                   {step.headline}
                 </h3>
 

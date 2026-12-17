@@ -13,7 +13,7 @@ export function WhyChooseUs() {
             The Competitive Edge
           </span>
 
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#f7f4ef] tracking-tight mb-3">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-[#f7f4ef] tracking-tight mb-3">
             Why High-Intent Creators Choose{" "}
             <span className="font-serif italic font-normal text-[#ff2626]">
               YouTooGrow
@@ -40,12 +40,12 @@ export function WhyChooseUs() {
                     <div className="w-9 h-9 rounded-lg bg-[#ff2626]/10 border border-[#ff2626]/20 flex items-center justify-center text-[#ff2626]">
                       <Icon className="w-4 h-4" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.04] text-[#aaa6a0]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.04] text-[#aaa6a0]">
                       {adv.highlight}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#f7f4ef] tracking-tight mb-2">
+                  <h3 className="text-base font-semibold text-[#f7f4ef] tracking-tight mb-2">
                     {adv.title}
                   </h3>
 

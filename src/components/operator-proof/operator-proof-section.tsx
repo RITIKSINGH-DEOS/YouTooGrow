@@ -38,7 +38,7 @@ export function OperatorProofSection() {
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#f7f4ef] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-[#f7f4ef] tracking-tight">
             Audience Reactions on{" "}
             <span className="font-serif italic font-normal text-[#ff2626]">
               Videos We Produce.

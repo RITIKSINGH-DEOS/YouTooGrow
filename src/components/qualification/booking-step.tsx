@@ -108,7 +108,7 @@ export function BookingDateStep({
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       <div>
-        <h3 className="text-xl sm:text-2xl md:text-[28px] font-extrabold text-[#f7f4ef] tracking-tight leading-snug mb-1.5">
+        <h3 className="text-xl sm:text-2xl md:text-[28px] font-semibold text-[#f7f4ef] tracking-tight leading-snug mb-1.5">
           Book Your YouTube Strategy Call
         </h3>
         <p className="text-xs sm:text-sm text-[#8a857e]">
@@ -118,7 +118,7 @@ export function BookingDateStep({
 
       <div className="rounded-2xl border border-white/[0.08] bg-[#141416] p-4 sm:p-6">
         <div className="flex items-center justify-between gap-2 mb-5">
-          <span className="text-sm sm:text-base font-bold text-[#f7f4ef]">Select a date</span>
+          <span className="text-sm sm:text-base font-semibold text-[#f7f4ef]">Select a date</span>
           <span className="text-[11px] font-mono text-[#7e7a74] uppercase tracking-wider">
             IST · Asia/Kolkata
           </span>
@@ -135,7 +135,7 @@ export function BookingDateStep({
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <span className="text-sm sm:text-base font-bold text-[#f7f4ef] min-w-[140px] text-center">
+          <span className="text-sm sm:text-base font-semibold text-[#f7f4ef] min-w-[140px] text-center">
             {MONTH_NAMES[activeMonth.monthIndex]} {activeMonth.year}
           </span>
           <button
@@ -228,7 +228,7 @@ export function BookingDateStep({
             type="button"
             disabled={!selectedDate || loading}
             onClick={onNext}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-b from-[#ff3333] via-[#ff2626] to-[#d90808] hover:brightness-110 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_6px_20px_rgba(255,38,38,0.3)]"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-gradient-to-b from-[#ff3333] via-[#ff2626] to-[#d90808] hover:brightness-110 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_6px_20px_rgba(255,38,38,0.3)]"
           >
             <span>NEXT</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -273,7 +273,7 @@ export function BookingTimeStep({
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
       <div>
-        <h3 className="text-xl sm:text-2xl md:text-[28px] font-extrabold text-[#f7f4ef] tracking-tight leading-snug mb-1.5">
+        <h3 className="text-xl sm:text-2xl md:text-[28px] font-semibold text-[#f7f4ef] tracking-tight leading-snug mb-1.5">
           Select your preferred time
         </h3>
         <p className="text-xs sm:text-sm text-[#8a857e]">
@@ -333,7 +333,7 @@ export function BookingTimeStep({
                 }`}
               >
                 <span
-                  className={`block text-sm font-bold leading-tight ${
+                  className={`block text-sm font-semibold leading-tight ${
                     !slot.available ? "text-[#6f6b67]" : "text-[#f7f4ef]"
                   }`}
                 >
@@ -376,7 +376,7 @@ export function BookingTimeStep({
             type="button"
             disabled={!selectedTime || isSubmitting || loadingSlots}
             onClick={onConfirm}
-            className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-b from-[#ff3333] via-[#ff2626] to-[#d90808] hover:brightness-110 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_6px_22px_rgba(255,38,38,0.35)]"
+            className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-gradient-to-b from-[#ff3333] via-[#ff2626] to-[#d90808] hover:brightness-110 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_6px_22px_rgba(255,38,38,0.35)]"
           >
             {isSubmitting ? (
               <>

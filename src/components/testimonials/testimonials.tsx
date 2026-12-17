@@ -17,7 +17,7 @@ export function TestimonialsSection() {
             Partner Feedback
           </span>
 
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#f7f4ef] tracking-tight mb-3">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-[#f7f4ef] tracking-tight mb-3">
             What Creators Say About{" "}
             <span className="font-serif italic font-normal text-[#ff2626]">
               YouTooGrow
@@ -72,14 +72,14 @@ export function TestimonialsSection() {
 
               {/* Author Row (Full Name & Role Unobstructed) */}
               <div className="relative z-10 pt-4 border-t border-white/[0.07] flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#ff2626]/25 to-[#1a1a1c] border border-[#ff2626]/30 flex items-center justify-center font-bold text-[11px] text-[#ff4d4d] shrink-0 shadow-[0_0_14px_rgba(255,38,38,0.18)]">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#ff2626]/25 to-[#1a1a1c] border border-[#ff2626]/30 flex items-center justify-center font-semibold text-[11px] text-[#ff4d4d] shrink-0 shadow-[0_0_14px_rgba(255,38,38,0.18)]">
                   {item.clientName
                     .split(" ")
                     .map((n) => n[0])
                     .join("")}
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-[13px] font-bold text-[#f7f4ef] flex items-center gap-1.5">
+                  <h4 className="text-xs sm:text-[13px] font-semibold text-[#f7f4ef] flex items-center gap-1.5">
                     <span>{item.clientName}</span>
                     <CheckCircle className="w-3.5 h-3.5 text-[#00b67a] shrink-0" />
                   </h4>

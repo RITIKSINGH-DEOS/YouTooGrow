@@ -21,13 +21,13 @@ export function QuizSuccess({
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-3xl sm:text-4xl font-extrabold text-[#f7f4ef] tracking-tight">
+        <h3 className="text-3xl sm:text-4xl font-semibold text-[#f7f4ef] tracking-tight">
           Thank You!
         </h3>
 
         {isAudit ? (
           <>
-            <p className="text-base sm:text-lg font-bold text-[#e6e3dd]">
+            <p className="text-base sm:text-lg font-semibold text-[#e6e3dd]">
               Your channel audit request has been received.
             </p>
             <p className="text-xs sm:text-sm text-[#8f8b85] leading-relaxed">
@@ -36,7 +36,7 @@ export function QuizSuccess({
           </>
         ) : (
           <>
-            <p className="text-base sm:text-lg font-bold text-[#e6e3dd]">
+            <p className="text-base sm:text-lg font-semibold text-[#e6e3dd]">
               Your strategy call has been booked.
             </p>
             {displayDate && displayTime && (
@@ -54,7 +54,7 @@ export function QuizSuccess({
       </div>
 
       <div className="pt-6 space-y-1">
-        <p className="text-lg font-extrabold text-[#f7f4ef] tracking-tight">YouTooGrow</p>
+        <p className="text-lg font-semibold text-[#f7f4ef] tracking-tight">YouTooGrow</p>
         <p className="text-xs text-[#7e7a74]">
           {isAudit ? "Identify. Optimize. Grow." : "Let's Grow Together."}
         </p>
