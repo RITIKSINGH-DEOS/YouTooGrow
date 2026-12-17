@@ -1,37 +1,39 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Castoro } from "next/font/google";
 import "./globals.css";
 
-const dmSans = localFont({
-  src: "./fonts/dm-sans-latin.woff2",
-  variable: "--font-dm-sans",
-  weight: "300 800",
-  style: "normal",
-  display: "swap",
-});
-
-const dmSerif = localFont({
+const hergonGrotesk = localFont({
   src: [
-    {
-      path: "./fonts/dm-serif-regular-latin.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/dm-serif-italic-latin.woff2",
-      weight: "400",
-      style: "italic",
-    },
+    { path: "./fonts/hergon-grotesk-400.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/hergon-grotesk-500.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/hergon-grotesk-600.ttf", weight: "600", style: "normal" },
+    { path: "./fonts/hergon-grotesk-700.ttf", weight: "700", style: "normal" },
+    { path: "./fonts/hergon-grotesk-800.ttf", weight: "800", style: "normal" },
   ],
-  variable: "--font-dm-serif",
+  variable: "--font-hergon-grotesk",
   display: "swap",
 });
 
-const syne = localFont({
-  src: "./fonts/syne-latin.woff2",
-  variable: "--font-syne",
-  weight: "700 800",
-  style: "normal",
+const sequelSans = localFont({
+  src: [
+    { path: "./fonts/sequel-sans-body-300.ttf", weight: "300", style: "normal" },
+    { path: "./fonts/sequel-sans-body-400.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/sequel-sans-body-400-italic.ttf", weight: "400", style: "italic" },
+    { path: "./fonts/sequel-sans-body-500.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/sequel-sans-body-600.ttf", weight: "600", style: "normal" },
+    { path: "./fonts/sequel-sans-body-700.ttf", weight: "700", style: "normal" },
+    { path: "./fonts/sequel-sans-body-800.ttf", weight: "800", style: "normal" },
+  ],
+  variable: "--font-sequel-sans",
+  display: "swap",
+});
+
+const castoro = Castoro({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-castoro",
   display: "swap",
 });
 
@@ -62,7 +64,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${dmSerif.variable} ${syne.variable}`}>
+    <html
+      lang="en"
+      className={`${sequelSans.variable} ${hergonGrotesk.variable} ${castoro.variable}`}
+    >
       <body className="min-h-screen bg-[#080808] text-[#f7f4ef] font-sans antialiased selection:bg-[#ff2626] selection:text-white">
         {children}
       </body>

@@ -31,7 +31,7 @@ export function Navbar() {
           className="flex items-center gap-2 group tracking-tight"
           aria-label="YouTooGrow Home"
         >
-          <span className="text-xl sm:text-2xl font-black text-[#f7f4ef] tracking-tight">
+          <span className="text-xl sm:text-2xl font-display font-extrabold text-[#f7f4ef] tracking-tight">
             YouToo<span className="text-[#ff2626]">Grow</span>
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-[#ff2626] group-hover:scale-150 transition-transform duration-200"></span>
