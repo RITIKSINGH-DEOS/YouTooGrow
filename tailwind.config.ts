@@ -33,9 +33,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
-        serif: ["var(--font-dm-serif)", "Georgia", "serif"],
-        display: ["var(--font-syne)", "var(--font-dm-sans)", "sans-serif"],
+        sans: ["var(--font-sequel-sans)", "system-ui", "sans-serif"],
+        heading: ["var(--font-hergon-grotesk)", "var(--font-sequel-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-hergon-grotesk)", "var(--font-sequel-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-castoro)", "Georgia", "serif"],
       },
       animation: {
         "marquee-left": "marqueeLeft 35s linear infinite",

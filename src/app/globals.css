@@ -17,11 +17,22 @@
   --green: #00b67a;
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg);
-  color: var(--tx1);
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--tx1);
+    font-family: var(--font-sequel-sans), system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-hergon-grotesk), var(--font-sequel-sans), system-ui, sans-serif;
+  }
 }
 
 body {
