@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Castoro } from "next/font/google";
+import {
+  OG_IMAGE_PATH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site-config";
 import "./globals.css";
 
 const hergonGrotesk = localFont({
@@ -38,23 +45,55 @@ const castoro = Castoro({
 });
 
 export const metadata: Metadata = {
-  title: "YouTooGrow | YT Growth Agency",
-  description:
-    "We help creators, personal brands, and businesses scale their YouTube channels through research-driven content strategy, cinematic editing, and end-to-end channel management.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "YouTube Growth Agency",
+    "Business YouTube Growth",
+    "YouTube Lead Generation",
     "YouTube Shorts",
     "Content Strategy",
     "Video Editing",
     "Channel Management",
     "YouTooGrow",
   ],
-  authors: [{ name: "YouTooGrow" }],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "YouTooGrow — We Turn Content Into Growth",
-    description:
-      "Strategic content research, creative execution, and complete YouTube channel management.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: OG_IMAGE_PATH,
+        width: 1280,
+        height: 720,
+        alt: "YouTooGrow — Done-For-You YouTube Business Growth Agency",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
   },
 };
 
