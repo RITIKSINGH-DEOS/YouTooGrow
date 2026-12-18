@@ -35,6 +35,16 @@
   }
 }
 
+.hero-video-frame {
+  max-width: min(100%, 540px);
+}
+
+@media (min-width: 768px) {
+  .hero-video-frame {
+    max-width: clamp(420px, calc((100vh - 305px) * 1.778), 660px);
+  }
+}
+
 body {
   background-color: var(--bg);
   color: var(--tx1);
