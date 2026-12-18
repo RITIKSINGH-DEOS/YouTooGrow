@@ -16,7 +16,7 @@ export function HeroVideoPlayer() {
   };
 
   return (
-    <div className="relative w-full max-w-[480px] sm:max-w-[540px] md:max-w-[560px] mx-auto rounded-xl sm:rounded-2xl p-[1px] bg-gradient-to-b from-white/20 via-white/[0.08] to-white/[0.03] shadow-[0_24px_65px_rgba(0,0,0,0.9),0_0_45px_rgba(255,38,38,0.08)] group mb-3 sm:mb-4">
+    <div className="hero-video-frame relative w-full mx-auto rounded-xl sm:rounded-2xl p-[1px] bg-gradient-to-b from-white/20 via-white/[0.08] to-white/[0.03] shadow-[0_24px_65px_rgba(0,0,0,0.9),0_0_45px_rgba(255,38,38,0.08)] group mb-3 sm:mb-4">
       <div className="relative aspect-video w-full rounded-[11px] sm:rounded-[15px] overflow-hidden bg-[#101010]">
         {hasStarted ? (
           <video
@@ -43,7 +43,7 @@ export function HeroVideoPlayer() {
               fill
               priority
               unoptimized
-              sizes="(max-width: 768px) 100vw, 560px"
+              sizes="(max-width: 768px) 100vw, 660px"
               className="object-cover object-center scale-[1.07] -translate-x-[2.9%] group-hover:scale-[1.1] transition-transform duration-700"
             />
 
