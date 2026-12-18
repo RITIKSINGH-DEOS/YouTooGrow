@@ -155,15 +155,15 @@ export function ShortFormProofShowcase() {
                   alt={slide.alt}
                   width={slide.width}
                   height={slide.height}
-                  unoptimized
-                  priority={isCenter || isSide}
+                  sizes="(max-width: 767px) 82vw, (max-width: 1023px) 520px, 660px"
+                  quality={95}
                   draggable={false}
                   className="max-w-full max-h-full w-auto h-auto object-contain select-none pointer-events-none"
                 />
               </div>
 
               {/* Clean 2-Word Muted Grey Mid-Bottom Label */}
-              <p className="mt-2.5 sm:mt-3 text-center text-[11px] sm:text-xs font-medium tracking-[0.04em] text-[#7e7a74] leading-none">
+              <p className="mt-2.5 sm:mt-3 text-center text-[11px] sm:text-xs font-medium tracking-[0.04em] text-[#87837d] leading-none">
                 {slide.label}
               </p>
             </div>

@@ -125,7 +125,7 @@ export function PlatformLogos() {
       />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-4 text-center">
-        <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#78746e]">
+        <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8a8680]">
           AI Tools &amp; Production Stack
         </span>
       </div>
