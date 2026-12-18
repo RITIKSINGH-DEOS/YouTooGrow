@@ -9,10 +9,12 @@ import { FaqsSection } from "@/components/faqs/faqs-section";
 import { Footer } from "@/components/navigation/footer";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
+import { StructuredData } from "@/components/seo/structured-data";
 
 export default function HomePage() {
   return (
     <div className="relative min-h-screen bg-[#080808] text-[#f7f4ef] flex flex-col selection:bg-[#ff2626] selection:text-white">
+      <StructuredData />
       {/* Minimalist Top Scroll Progress Indicator */}
       <ScrollProgress />
 
