@@ -53,6 +53,10 @@ export const metadata: Metadata = {
   },
   keywords: [
     "YouTube Growth Agency",
+    "YouTube Growth Agency in Lucknow",
+    "Best YouTube Growth Agency in Lucknow",
+    "YouTube Growing Services in Lucknow",
+    "YouTube Marketing Agency Lucknow",
     "Business YouTube Growth",
     "YouTube Lead Generation",
     "YouTube Shorts",

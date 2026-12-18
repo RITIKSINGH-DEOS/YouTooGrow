@@ -33,7 +33,17 @@ export function StructuredData() {
           "@type": "Person",
           name: "Ritik Singh",
         },
-        areaServed: "Worldwide",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Lucknow",
+          addressRegion: "Uttar Pradesh",
+          addressCountry: "IN",
+        },
+        areaServed: [
+          { "@type": "City", name: "Lucknow" },
+          { "@type": "Country", name: "India" },
+          "Worldwide",
+        ],
         serviceType: [
           "YouTube Business Growth",
           "YouTube Lead Generation",
