@@ -24,6 +24,8 @@ export function HeroVideoPlayer() {
             src="/videos/youtoogrow-intro.mp4"
             poster="/images/introduction/founder-studio.jpg"
             controls
+            controlsList="nodownload"
+            onContextMenu={(e) => e.preventDefault()}
             autoPlay
             playsInline
             preload="auto"
