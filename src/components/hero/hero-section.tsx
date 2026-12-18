@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { ArrowOutwardIcon } from "@/components/ui/arrow-outward-icon";
+import { HeroVideoPlayer } from "./hero-video-player";
 
 export function HeroSection() {
   return (
@@ -31,7 +31,7 @@ export function HeroSection() {
         <div className="inline-flex items-center justify-center gap-2 px-3 sm:px-3.5 py-1 rounded-full border border-white/[0.11] bg-gradient-to-b from-[#171719]/95 to-[#0e0e10]/95 backdrop-blur-md mb-2 sm:mb-2.5 shadow-[0_2px_12px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] max-w-full">
           <ArrowOutwardIcon className="w-3 h-3 text-[#ff2626] shrink-0 drop-shadow-[0_0_6px_rgba(255,38,38,0.65)]" />
           <span className="text-[8.5px] sm:text-[10.5px] font-semibold uppercase tracking-tight sm:tracking-wider text-[#b8b4ad] whitespace-nowrap">
-            Research-Driven Content Strategy &bull; YouTube Growth
+            Research-Driven Content Strategy
           </span>
         </div>
 
@@ -48,25 +48,8 @@ export function HeroSection() {
           </span>
         </h1>
 
-        {/* Studio-Grade Cinema Frame around Clean Founder Photo */}
-        <div className="relative w-full max-w-[480px] sm:max-w-[540px] md:max-w-[560px] mx-auto rounded-xl sm:rounded-2xl p-[1px] bg-gradient-to-b from-white/20 via-white/[0.08] to-white/[0.03] shadow-[0_24px_65px_rgba(0,0,0,0.9),0_0_45px_rgba(255,38,38,0.08)] group mb-3 sm:mb-4">
-          <div className="relative aspect-video w-full rounded-[11px] sm:rounded-[15px] overflow-hidden bg-[#101010]">
-            <Image
-              src="/images/introduction/founder-studio.jpg"
-              alt="YouTooGrow Founder"
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 560px"
-              className="object-cover object-top sm:object-center group-hover:scale-[1.03] transition-transform duration-700"
-            />
-
-            {/* Subtle Bottom Edge Blending Vignette */}
-            <div
-              className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/30 to-transparent pointer-events-none"
-              aria-hidden="true"
-            />
-          </div>
-        </div>
+        {/* Studio-Grade Hero Video Player (Clean Founder Poster Thumbnail) */}
+        <HeroVideoPlayer />
 
         {/* Single Big High-Impact Action CTA with Sleek Shimmer Sweep */}
         <div className="flex justify-center">
