@@ -115,7 +115,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#080808] text-[#f7f4ef] font-sans antialiased selection:bg-[#ff2626] selection:text-white">
         {children}
         <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-PMHFNFN9"
+          src="https://www.googletagmanager.com/gtag/js?id=G-P69VFPCDFY"
           strategy="afterInteractive"
         />
         <Script id="google-tag-init" strategy="afterInteractive">
@@ -123,6 +123,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+            gtag('config', 'G-P69VFPCDFY');
           `}
         </Script>
       </body>
